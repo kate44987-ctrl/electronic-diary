@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Учебные материалы — преподаватель</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #222;
+        }
+
+        header {
+            background-color: #4979bd;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        border-radius: 8px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #4979bd;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+
+        .materials-container {
+            display: grid;
+            grid-template-columns: 270px 1fr 300px;
+            gap: 20px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .panel {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+        }
+
+        .panel-title {
+            background-color: #4979bd;
+            color: white;
+            padding: 15px;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .subjects {
+            padding: 12px;
+        }
+
+        .subject-button {
+            width: 100%;
+            border: none;
+            background-color: #f0f3f7;
+            color: #222;
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .subject-button:hover {
+            background-color: #dce8f7;
+        }
+
+        .subject-button.active {
+            background-color: #4979bd;
+            color: white;
+        }
+        .center-panel {
+            min-height: 650px;
+        }
+
+        .center-content {
+            padding: 20px;
+        }
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .subject-header h2 {
+            margin: 0;
+            color: #4979bd;
+        }
+
+        .search-box {
+            width: 250px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .teacher-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            border: none;
+            background-color: #4979bd;
+            color: white;
+            padding: 10px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background-color: #0056b3;
+        }
+
+        .secondary-button {
+            background-color: #e8edf4;
+            color: #333;
+        }
+
+        .secondary-button:hover {
+            background-color: #d5deeb;
+        }
+
+        .materials-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .material-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px;
+            background-color: #f7f8fa;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .material-item:hover {
+            border-color: #4979bd;
+            background-color: #f1f5fa;
+        }
+
+        .material-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .file-icon {
+            font-size: 30px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .material-name {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .material-type {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .material-status {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 3px 7px;
+            background-color: #e0f0e5;
+            color: #24713a;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .material-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .material-actions button {
+            border: none;
+            padding: 8px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .view-btn {
+            background-color: #4979bd;
+            color: white;
+        }
+
+        .edit-btn {
+            background-color: #e6e6e6;
+            color: #222;
+        }
+
+        .delete-btn {
+            background-color: #d9534f;
+            color: white;
+        }
+
+        .material-actions button:hover {
+            opacity: 0.85;
+        }
+        .viewer {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            overflow: hidden;
+            background-color: #fafafa;
+        }
+
+        .viewer-header {
+            background-color: #4979bd;
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .viewer-header button {
+            border: none;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .viewer-content {
+            height: 430px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+            background-color: #eee;
+        }
+
+        .viewer-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .viewer-content img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .text-preview {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            background-color: white;
+            white-space: pre-wrap;
+            overflow: auto;
+            text-align: left;
+        }
+
+        .empty-viewer {
+            color: #777;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .right-content {
+            padding: 15px;
+        }
+
+        .upload-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #4979bd;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .upload-button:hover {
+            background-color: #0056b3;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .folder {
+            padding: 13px;
+            background-color: #eef4fc;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .folder:hover {
+            background-color: #dce8f7;
+        }
+
+        .my-file {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            background-color: #f2f4f7;
+            border-radius: 6px;
+        }
+
+        .my-file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .my-file-name {
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .my-file-size {
+            font-size: 12px;
+            color: #777;
+            margin-top: 3px;
+        }
+
+        .my-empty {
+            color: #777;
+            text-align: center;
+            padding: 20px 5px;
+            font-size: 14px;
+        }
+
+        .info-box {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f1f5fa;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .info-box strong {
+            color: #4979bd;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.45);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            width: 420px;
+            max-width: 90%;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .modal-content h3 {
+            margin: 0 0 15px;
+            color: #4979bd;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .save-modal {
+            background-color: #4979bd;
+            color: white;
+        }
+
+        .close-modal {
+            background-color: #e5e5e5;
+        }
+
+        @media (max-width: 1000px) {
+
+            .materials-container {
+                grid-template-columns: 220px 1fr;
+            }
+
+            .right-panel {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .materials-container {
+                grid-template-columns: 1fr;
+            }
+
+            .subject-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .material-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .material-actions {
+                width: 100%;
+            }
+
+            .material-actions button {
+                flex: 1;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<header>
+    <h1>Учебные материалы преподавателя</h1>
+</header>
+
+
+<a href="schedule-teacher.html" class="back-button" style="margin-top: 20px;">
+    &#10094; Назад
+</a>
+
+
+<div class="materials-container">
+
+    <div class="panel">
+
+        <div class="panel-title">
+            Мои предметы
+        </div>
+
+        <div class="subjects">
+
+            <button
+                class="subject-button active"
+                onclick="selectSubject('programming', this)"
+            >
+                МДК 12.01
+            </button>
+
+            <button
+                class="subject-button"
+                onclick="selectSubject('databases', this)"
+            >
+                Базы данных
+            </button>
+
+            <button
+                class="subject-button"
+                onclick="selectSubject('web', this)"
+            >
+                МДК 11.01
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="panel center-panel">
+
+        <div class="panel-title">
+            Материалы предмета
+        </div>
+
+        <div class="center-content">
+
+            <div class="subject-header">
+
+                <h2 id="currentSubject">
+                    МДК 12.01
+                </h2>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-box"
+                    placeholder="Поиск материала..."
+                    oninput="searchMaterials()"
+                >
+
+            </div>
+
+            <div class="teacher-actions">
+
+                <button
+                    class="action-button"
+                    onclick="openAddMaterial()"
+                >
+                    ＋ Добавить материал
+                </button>
+
+                <button
+                    class="action-button secondary-button"
+                    onclick="openCreateFolder()"
+                >
+                    📁 Создать папку
+                </button>
+
+            </div>
+
+
+            <div
+                class="materials-list"
+                id="materialsList"
+            ></div>
+
+            <div class="viewer">
+
+                <div class="viewer-header">
+
+                    <span id="viewerTitle">
+                        Просмотр материала
+                    </span>
+
+                    <button onclick="closeViewer()">
+                        ✕
+                    </button>
+
+                </div>
+
+                <div
+                    class="viewer-content"
+                    id="viewerContent"
+                >
+
+                    <div class="empty-viewer">
+                        Выберите документ,
+                        чтобы просмотреть его
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel right-panel">
+
+        <div class="panel-title">
+            Мои материалы
+        </div>
+
+        <div class="right-content">
+
+            <label
+                for="fileInput"
+                class="upload-button"
+            >
+                ＋ Добавить личный файл
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                multiple
+                onchange="addMyFiles(event)"
+            >
+
+
+            <!-- ПАПКИ -->
+
+            <div
+                class="folder"
+                onclick="openPersonalFolder('Контрольные работы')"
+            >
+                📁 Контрольные работы
+            </div>
+
+            <div
+                class="folder"
+                onclick="openPersonalFolder('Работы студентов')"
+            >
+                📁 Работы студентов
+            </div>
+
+            <div
+                class="folder"
+                onclick="openPersonalFolder('Методические материалы')"
+            >
+                📁 Методические материалы
+            </div>
+
+
+            <div id="myFiles">
+
+                <div class="my-empty">
+                    Здесь будут находиться
+                    ваши личные документы
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <strong>Совет:</strong><br>
+
+                Личные материалы доступны
+                только вам. Материалы,
+                добавленные через раздел
+                «Материалы предмета»,
+                могут быть доступны студентам.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+    class="modal"
+    id="materialModal"
+>
+
+    <div class="modal-content">
+
+        <h3 id="modalTitle">
+            Добавить материал
+        </h3>
+
+        <input
+            type="text"
+            id="materialName"
+            placeholder="Название материала"
+        >
+
+        <select id="materialType">
+
+            <option value="PDF">
+                PDF
+            </option>
+
+            <option value="DOCX">
+                DOCX
+            </option>
+
+            <option value="PPTX">
+                Презентация
+            </option>
+
+            <option value="XLSX">
+                Таблица
+            </option>
+
+            <option value="Папка">
+                Папка
+            </option>
+
+        </select>
+
+        <input
+            type="file"
+            id="materialFile"
+        >
+
+        <div class="modal-buttons">
+
+            <button
+                class="save-modal"
+                onclick="saveMaterial()"
+            >
+                Добавить
+            </button>
+
+            <button
+                class="close-modal"
+                onclick="closeModal()"
+            >
+                Отмена
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const materials = {
+
+    programming: {
+        title: "МДК 12.01",
+        files: [
+            {
+                name: "Лекция 1. Основы программирования",
+                type: "PDF",
+                icon: "📕",
+                url: "materials/programming/lecture1.pdf"
+            },
+            {
+                name: "Лекция 2. Переменные и типы данных",
+                type: "PDF",
+                icon: "📕",
+                url: "materials/programming/lecture2.pdf"
+            },
+            {
+                name: "Практическая работа №1",
+                type: "PDF",
+                icon: "📕",
+                url: "materials/programming/practice1.pdf"
+            },
+            {
+                name: "Учебник",
+                type: "Папка",
+                icon: "📁",
+                url: ""
+            }
+        ]
+    },
+
+    databases: {
+        title: "Базы данных",
+        files: [
+            {
+                name: "Основы SQL",
+                type: "PDF",
+                icon: "📕",
+                url: "materials/databases/sql.pdf"
+            },
+            {
+                name: "Практическая работа №2",
+                type: "DOCX",
+                icon: "📄",
+                url: "materials/databases/practice2.docx"
+            },
+            {
+                name: "Учебник",
+                type: "Папка",
+                icon: "📁",
+                url: ""
+            }
+        ]
+    },
+
+    web: {
+        title: "МДК 11.01",
+        files: [
+            {
+                name: "Лекция 11.04",
+                type: "PDF",
+                icon: "📕",
+                url: "materials/web/lecture1.pdf"
+            },
+            {
+                name: "Практическая работа №1",
+                type: "PDF",
+                icon: "📕",
+                url: "materials/web/practice1.pdf"
+            },
+            {
+                name: "JavaScript",
+                type: "PDF",
+                icon: "📕",
+                url: "materials/web/javascript.pdf"
+            }
+        ]
+    },
+
+};
+
+
+let currentSubject = "programming";
+let myFiles = [];
+let editingIndex = null;
+
+function selectSubject(subject, button) {
+
+    currentSubject = subject;
+
+    document
+        .querySelectorAll(".subject-button")
+        .forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+    document.getElementById(
+        "currentSubject"
+    ).textContent = materials[subject].title;
+
+    document.getElementById(
+        "searchInput"
+    ).value = "";
+
+    renderMaterials();
+    closeViewer();
+}
+
+// Вывод материалов
+
+function renderMaterials(list = null) {
+
+    const container =
+        document.getElementById("materialsList");
+
+    container.innerHTML = "";
+
+    const files =
+        list || materials[currentSubject].files;
+
+    if (files.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-viewer">
+                Материалы не найдены
+            </div>
+        `;
+
+        return;
+    }
+
+
+    files.forEach((file, index) => {
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "material-item";
+
+        item.innerHTML = `
+
+            <div class="material-info">
+
+                <div class="file-icon">
+                    ${file.icon}
+                </div>
+
+                <div>
+
+                    <div class="material-name">
+                        ${file.name}
+                    </div>
+
+                    <div class="material-type">
+                        ${file.type}
+                    </div>
+
+                    <div class="material-status">
+                        Доступно студентам
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="material-actions">
+
+                <button
+                    class="view-btn"
+                    onclick="viewMaterial(
+                        '${file.url}',
+                        '${escapeQuotes(file.name)}',
+                        '${file.type}'
+                    )"
+                >
+                    Просмотр
+                </button>
+
+                ${
+                    file.url
+                    ?
+                    `
+                    <a
+                        href="${file.url}"
+                        download
+                    >
+                        <button class="edit-btn">
+                            Скачать
+                        </button>
+                    </a>
+                    `
+                    : ""
+                }
+
+                <button
+                    class="edit-btn"
+                    onclick="editMaterial(${index})"
+                >
+                    Изменить
+                </button>
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteMaterial(${index})"
+                >
+                    Удалить
+                </button>
+
+            </div>
+
+        `;
+
+        container.appendChild(item);
+
+    });
+}
+
+// Просмотр материалов
+
+function viewMaterial(url, name, type) {
+
+    const viewer =
+        document.getElementById("viewerContent");
+
+    document.getElementById(
+        "viewerTitle"
+    ).textContent = name;
+
+    const lowerType =
+        type.toLowerCase();
+
+
+    if (lowerType === "pdf") {
+
+        viewer.innerHTML = `
+            <iframe
+                src="${url}"
+                title="${name}"
+            ></iframe>
+        `;
+
+        return;
+    }
+
+
+    if (
+        lowerType === "jpg" ||
+        lowerType === "jpeg" ||
+        lowerType === "png" ||
+        lowerType === "webp"
+    ) {
+
+        viewer.innerHTML = `
+            <img
+                src="${url}"
+                alt="${name}"
+            >
+        `;
+
+        return;
+    }
+
+
+    if (type === "Папка") {
+
+        viewer.innerHTML = `
+            <div class="empty-viewer">
+                📁
+                <h3>${name}</h3>
+                <p>
+                    Это папка с учебными материалами.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+
+    viewer.innerHTML = `
+        <div class="empty-viewer">
+
+            Просмотр файла формата
+            <b>${type}</b> недоступен.
+
+            <br><br>
+
+            Используйте кнопку
+            «Скачать».
+
+        </div>
+    `;
+}
+
+
+function closeViewer() {
+
+    document.getElementById(
+        "viewerTitle"
+    ).textContent =
+        "Просмотр материала";
+
+    document.getElementById(
+        "viewerContent"
+    ).innerHTML = `
+        <div class="empty-viewer">
+            Выберите документ,
+            чтобы просмотреть его
+        </div>
+    `;
+}
+
+function searchMaterials() {
+
+    const query =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const files =
+        materials[currentSubject].files;
+
+    const filtered =
+        files.filter(file =>
+            file.name
+                .toLowerCase()
+                .includes(query)
+        );
+
+    renderMaterials(filtered);
+}
+
+function openAddMaterial() {
+
+    editingIndex = null;
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Добавить материал";
+
+    document.getElementById(
+        "materialName"
+    ).value = "";
+
+    document.getElementById(
+        "materialFile"
+    ).value = "";
+
+    document.getElementById(
+        "materialModal"
+    ).style.display = "flex";
+}
+
+
+function openCreateFolder() {
+
+    const name =
+        prompt("Введите название папки:");
+
+    if (!name || !name.trim()) {
+        return;
+    }
+
+
+    materials[currentSubject].files.push({
+
+        name: name.trim(),
+
+        type: "Папка",
+
+        icon: "📁",
+
+        url: ""
+
+    });
+
+
+    renderMaterials();
+}
+
+
+function saveMaterial() {
+
+    const name =
+        document
+        .getElementById("materialName")
+        .value
+        .trim();
+
+    const type =
+        document
+        .getElementById("materialType")
+        .value;
+
+    const file =
+        document
+        .getElementById("materialFile")
+        .files[0];
+
+
+    if (!name) {
+
+        alert(
+            "Введите название материала."
+        );
+
+        return;
+    }
+
+    let url = "";
+
+    if (file) {
+        url = URL.createObjectURL(file);
+    }
+
+
+    const icon =
+        type === "Папка"
+        ? "📁"
+        : type === "DOCX"
+        ? "📄"
+        : type === "PPTX"
+        ? "📊"
+        : "📕";
+
+
+    if (editingIndex !== null) {
+
+        materials[currentSubject].files[
+            editingIndex
+        ].name = name;
+
+        materials[currentSubject].files[
+            editingIndex
+        ].type = type;
+
+        materials[currentSubject].files[
+            editingIndex
+        ].icon = icon;
+
+        if (url) {
+
+            materials[currentSubject].files[
+                editingIndex
+            ].url = url;
+
+        }
+
+    } else {
+
+        materials[currentSubject].files.push({
+
+            name: name,
+
+            type: type,
+
+            icon: icon,
+
+            url: url
+
+        });
+
+    }
+
+
+    closeModal();
+    renderMaterials();
+}
+
+
+function editMaterial(index) {
+
+    const material =
+        materials[currentSubject].files[index];
+
+    editingIndex = index;
+
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "Изменить материал";
+
+
+    document.getElementById(
+        "materialName"
+    ).value =
+        material.name;
+
+
+    document.getElementById(
+        "materialType"
+    ).value =
+        material.type;
+
+
+    document.getElementById(
+        "materialModal"
+    ).style.display =
+        "flex";
+}
+
+
+function deleteMaterial(index) {
+
+    const material =
+        materials[currentSubject].files[index];
+
+
+    if (
+        !confirm(
+            `Удалить материал «${material.name}»?`
+        )
+    ) {
+        return;
+    }
+
+
+    materials[currentSubject].files.splice(
+        index,
+        1
+    );
+
+    renderMaterials();
+    closeViewer();
+}
+
+
+function closeModal() {
+
+    document.getElementById(
+        "materialModal"
+    ).style.display = "none";
+
+    editingIndex = null;
+}
+
+function addMyFiles(event) {
+
+    const files =
+        Array.from(event.target.files);
+
+
+    files.forEach(file => {
+
+        const url =
+            URL.createObjectURL(file);
+
+        myFiles.push({
+
+            name: file.name,
+
+            size: file.size,
+
+            type: file.type,
+
+            url: url
+
+        });
+
+    });
+
+
+    renderMyFiles();
+
+    event.target.value = "";
+}
+
+function renderMyFiles() {
+
+    const container =
+        document.getElementById("myFiles");
+
+    container.innerHTML = "";
+
+
+    if (myFiles.length === 0) {
+
+        container.innerHTML = `
+            <div class="my-empty">
+                Здесь будут находиться
+                ваши личные документы
+            </div>
+        `;
+
+        return;
+    }
+
+
+    myFiles.forEach((file, index) => {
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "my-file";
+
+
+        div.innerHTML = `
+
+            <div style="font-size:25px;">
+                📄
+            </div>
+
+            <div class="my-file-info">
+
+                <div class="my-file-name">
+                    ${file.name}
+                </div>
+
+                <div class="my-file-size">
+                    ${formatFileSize(file.size)}
+                </div>
+
+            </div>
+
+            <button
+                class="view-btn"
+                onclick="viewMyFile(${index})"
+            >
+                👁
+            </button>
+
+            <button
+                class="delete-btn"
+                onclick="deleteMyFile(${index})"
+            >
+                ✕
+            </button>
+        `;
+
+
+        container.appendChild(div);
+
+    });
+}
+
+
+function viewMyFile(index) {
+
+    const file =
+        myFiles[index];
+
+
+    document.getElementById(
+        "viewerTitle"
+    ).textContent =
+        file.name;
+
+
+    const viewer =
+        document.getElementById(
+            "viewerContent"
+        );
+
+    if (
+        file.type ===
+        "application/pdf"
+    ) {
+
+        viewer.innerHTML = `
+            <iframe src="${file.url}"></iframe>
+        `;
+
+        return;
+    }
+
+    if (
+        file.type.startsWith("image/")
+    ) {
+
+        viewer.innerHTML = `
+            <img
+                src="${file.url}"
+                alt="${file.name}"
+            >
+        `;
+
+        return;
+    }
+
+    viewer.innerHTML = `
+        <div class="empty-viewer">
+
+            👁 Просмотр недоступен
+
+            <br><br>
+
+            Файл:
+            <b>${file.name}</b>
+
+            <br><br>
+
+            Для этого формата
+            откройте скачанный файл.
+
+        </div>
+    `;
+}
+
+function deleteMyFile(index) {
+
+    if (
+        !confirm(
+            "Удалить этот файл?"
+        )
+    ) {
+        return;
+    }
+
+    URL.revokeObjectURL(
+        myFiles[index].url
+    );
+
+
+    myFiles.splice(index, 1);
+
+    renderMyFiles();
+}
+
+function openPersonalFolder(name) {
+
+    document.getElementById(
+        "viewerTitle"
+    ).textContent = name;
+
+
+    document.getElementById(
+        "viewerContent"
+    ).innerHTML = `
+
+        <div class="empty-viewer">
+
+            📁
+
+            <h3>${name}</h3>
+
+            <p>
+                В этой папке находятся
+                личные материалы преподавателя.
+            </p>
+
+        </div>
+
+    `;
+}
+
+function formatFileSize(bytes) {
+
+    if (bytes < 1024) {
+        return bytes + " Б";
+    }
+
+    if (bytes < 1024 * 1024) {
+        return (
+            (bytes / 1024).toFixed(1)
+            + " КБ"
+        );
+    }
+
+    return (
+        (bytes / (1024 * 1024)).toFixed(1)
+        + " МБ"
+    );
+}
+
+function escapeQuotes(text) {
+
+    return text
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+}
+
+
+// Прогрузка
+renderMaterials();
+renderMyFiles();
+
+</script>
+
+</body>
+</html>

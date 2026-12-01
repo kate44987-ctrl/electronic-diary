@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Отметка посещаемости</title>
+
+    <style>
+  body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4979bd;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .back-button {
+            margin-top: 20px;
+            display: inline-block;
+            background-color: #4979bd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 13px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        .back-button:hover {
+            background-color: #3568ad;
+        }
+
+        .attendance-container {
+           justify-content: center;
+            align-items: center;
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 90%;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+            margin: auto;
+        }
+
+        .filters {
+            background-color: #4979bd;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 17px;
+        }
+
+        .filter-item label {
+            white-space: nowrap;
+        }
+
+        select, input {
+            height: 40px;
+            min-width: 190px;
+            padding: 0 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            background-color: white;
+        }
+
+         input[type="date"] {
+            min-width: 160px;
+        }
+
+        .button {
+            height: 45px;
+            padding: 0 25px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0565b3;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #034f8e;
+        }
+
+        .button-green {
+            background-color: #0056b3;
+        }
+
+        .button-green:hover {
+            background-color: #0056b3;
+        }
+
+
+        .button-gray {
+            background-color: #6c757d;
+        }
+
+        .button-gray:hover {
+            background-color: #545b62;
+        }
+
+        .control-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .control-left,
+        .control-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .lesson-info {
+            background-color: #eef4fb;
+            border-left: 5px solid #4979bd;
+            padding: 14px 18px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        thead th {
+            background-color: #4979bd;
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            border: 1px solid #d5d5d5;
+        }
+
+        tbody td {
+            padding: 12px 10px;
+            border: 1px solid #d5d5d5;
+            text-align: center;
+            background-color: white;
+        }
+
+        tbody tr:hover td {
+            background-color: #f5f8fc;
+        }
+
+        .student-number {
+            width: 60px;
+        }
+
+        .student-name {
+            text-align: left;
+            min-width: 280px;
+        }
+
+        .attendance-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+
+        .attendance-btn {
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .present-btn {
+            background-color: #4979bd;
+
+            color: white;
+        }
+
+        .absent-btn {
+            background-color: #0056b3;
+            color: white;
+        }
+
+        .excused-btn {
+            background-color: #ccc;
+            color: white;
+        }
+
+        .attendance-btn.active {
+            color: white;
+            font-weight: bold;
+            transform: scale(1.03);
+        }
+
+        .present-btn.active {
+            background-color: #4979bd;
+        }
+
+        .absent-btn.active {
+            background-color: #0056b3;
+        }
+
+        .excused-btn.active {
+            background-color: #ccc;
+        }
+
+        .summary {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            flex: 1;
+            min-width: 180px;
+            padding: 15px;
+            border-radius: 7px;
+            background-color: #f1f1f1;
+            text-align: center;
+        }
+
+        .summary-number {
+            display: block;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+
+        .summary-present {
+            color: #4979bd;
+        }
+
+        .summary-absent {
+            color: #0056b3;
+        }
+
+        .summary-excused {
+            color: #ccc;
+        }
+
+        .message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+            background-color: #ccc;
+            color: white;
+        }
+
+        .message.show {
+            display: block;
+        }
+    </style>
+
+</head>
+
+
+<body>
+<div class="journal-container">
+
+    <header >
+        <h1>Отметка посещаемости</h1>
+    </header>
+    <a href="attendance-teacher.html"><button class="back-button">&#10094 Назад</button></a>
+
+    <div class="attendance-container">
+
+        <div class="filters">
+            <div class="filter-item">
+                <label for="group">
+                    <strong>Группа:</strong>
+                </label>
+                <select id="group">
+                    <option value="">
+                        Выберите группу
+                    </option>
+                    <option value="ИСиП-309">
+                        ИСиП-309
+                    </option>
+                    <option value="ИСиП-209">
+                        ИСиП-209
+                    </option>
+                    <option value="ИСиП-109">
+                        ИСиП-109
+                    </option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+
+                <label for="subject">
+                    <strong>Предмет:</strong>
+                </label>
+
+                <select id="subject">
+
+                    <option value="">
+                        Выберите предмет
+                    </option>
+
+                    <option value="Программирование">
+                        Программирование
+                    </option>
+
+                    <option value="Базы данных">
+                        Базы данных
+                    </option>
+
+                    <option value="Веб-разработка">
+                        Веб-разработка
+                    </option>
+
+                    <option value="Математика">
+                        Математика
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label for="lessonDate">
+                    <strong>Дата:</strong>
+                </label>
+                <input type="date" id="lessonDate">
+            </div>
+            <button class="button" onclick="showAttendance()">Показать студентов</button>
+        </div>
+
+        <div
+            class="lesson-info"
+            id="lessonInfo"
+            style="display: none;">
+
+            <strong>Группа:</strong>
+            <span id="infoGroup"></span>
+
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+
+            <strong>Предмет:</strong>
+            <span id="infoSubject"></span>
+
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+
+            <strong>Дата:</strong>
+            <span id="infoDate"></span>
+
+        </div>
+
+        <div
+            class="control-panel"
+            id="controlPanel"
+            style="display: none;">
+
+            <div class="control-left">
+
+                <button
+                    class="button button-green"
+                    onclick="markAllPresent()">
+
+                    ✓ Все присутствуют
+
+                </button>
+
+
+                <button
+                    class="button button-gray"
+                    onclick="clearAllMarks()">
+
+                    Очистить отметки
+
+                </button>
+
+            </div>
+
+
+            <div class="control-right">
+
+                <button
+                    class="button"
+                    onclick="saveAttendance()">
+
+                    Сохранить посещаемость
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div
+            class="table-wrapper"
+            id="tableWrapper"
+            style="display: none;">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th class="student-number">
+                        №
+                    </th>
+
+                    <th class="student-name">
+                        ФИО студента
+                    </th>
+
+                    <th>
+                        Отметка посещаемости
+                    </th>
+
+                    <th>
+                        Статус
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="studentsTableBody">
+
+                </tbody>
+
+            </table>
+
+            <div class="summary">
+
+                <div class="summary-item">
+
+                    <span
+                        class="summary-number summary-present"
+                        id="presentCount">
+                        0
+                    </span>
+                    Присутствуют
+                </div>
+
+                <div class="summary-item">
+
+                    <span
+                        class="summary-number summary-absent"
+                        id="absentCount">
+                        0
+                    </span>
+                    Отсутствуют
+                </div>
+
+                <div class="summary-item">
+
+                    <span
+                        class="summary-number summary-excused"
+                        id="excusedCount">
+                        0
+                    </span>
+
+                    Уважительная причина
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div
+            class="message"
+            id="message">
+
+            Посещаемость успешно сохранена!
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+// Данные студентов
+
+    const groups = {
+
+        "ИСиП-309": [
+
+            "Алексеева Анна Владимировна",
+            "Беляев Максим Андреевич",
+            "Васильева Екатерина Олеговна",
+            "Григорьев Артем Сергеевич",
+            "Дмитриев Кирилл Александрович",
+            "Ершова Виктория Павловна",
+            "Жуков Никита Андреевич",
+            "Захарова Мария Дмитриевна"
+
+        ],
+
+
+        "ИСиП-209": [
+
+            "Акулова Наталья Васильевна",
+            "Иванов Иван Иванович",
+            "Петров Петр Петрович",
+            "Сидорова Анна Александровна",
+            "Кузнецов Дмитрий Сергеевич",
+            "Морозова Анастасия Андреевна",
+            "Соколова Дарья Игоревна",
+            "Попов Александр Андреевич"
+
+        ],
+
+
+        "ИСиП-109": [
+
+            "Кузнецов Дмитрий Сергеевич",
+            "Морозова Анастасия Андреевна",
+            "Соколова Дарья Игоревна",
+            "Попова Елена Викторовна",
+            "Федоров Артем Максимович",
+            "Николаева Виктория Сергеевна",
+            "Орлова Полина Андреевна",
+            "Волкова Мария Дмитриевна"
+
+        ]
+
+    };
+
+
+//  Текущие отметки
+    let attendance = {};
+    
+// Дата по умолчанию
+
+    document.getElementById("lessonDate").value =
+        new Date().toISOString().split("T")[0];
+
+//Показ студентов
+
+    function showAttendance() {
+
+        const group =
+            document.getElementById("group").value;
+
+        const subject =
+            document.getElementById("subject").value;
+
+        const date =
+            document.getElementById("lessonDate").value;
+
+
+        if (!group) {
+
+            alert("Выберите группу.");
+
+            return;
+        }
+
+
+        if (!subject) {
+
+            alert("Выберите предмет.");
+
+            return;
+        }
+
+
+        if (!date) {
+
+            alert("Выберите дату занятия.");
+
+            return;
+        }
+
+// Показ информации
+
+        document.getElementById("lessonInfo").style.display =
+            "block";
+
+        document.getElementById("controlPanel").style.display =
+            "flex";
+
+        document.getElementById("tableWrapper").style.display =
+            "block";
+
+
+        document.getElementById("infoGroup").textContent =
+            group;
+
+        document.getElementById("infoSubject").textContent =
+            subject;
+
+
+        const dateObject = new Date(date + "T00:00:00");
+
+        document.getElementById("infoDate").textContent =
+            dateObject.toLocaleDateString("ru-RU");
+
+
+// Загрузка сохр отметок в таблицу
+
+        loadAttendance();
+        renderStudents();
+
+    }
+
+
+// Создание табл
+
+    function renderStudents() {
+
+        const group =
+            document.getElementById("group").value;
+
+        const students =
+            groups[group] || [];
+
+        const tbody =
+            document.getElementById("studentsTableBody");
+
+        tbody.innerHTML = "";
+
+        students.forEach(function(student, index) {
+
+            const tr =
+                document.createElement("tr");
+
+            const numberTd =
+                document.createElement("td");
+
+            numberTd.textContent =
+                index + 1;
+
+            const nameTd =
+                document.createElement("td");
+
+            nameTd.className =
+                "student-name";
+
+            nameTd.textContent =
+                student;
+
+            const buttonsTd =
+                document.createElement("td");
+
+
+            const buttons =
+                document.createElement("div");
+
+            buttons.className =
+                "attendance-buttons";
+
+            const presentButton =
+                document.createElement("button");
+
+            presentButton.className =
+                "attendance-btn present-btn";
+
+            presentButton.textContent =
+                "✓ Присутствует";
+
+
+            presentButton.onclick =
+                function() {
+
+                    setAttendance(
+                        student,
+                        "present"
+                    );
+
+                };
+
+            const absentButton =
+                document.createElement("button");
+
+            absentButton.className =
+                "attendance-btn absent-btn";
+
+            absentButton.textContent =
+                "✕ Отсутствует";
+
+
+            absentButton.onclick =
+                function() {
+
+                    setAttendance(
+                        student,
+                        "absent"
+                    );
+
+                };
+
+            const excusedButton =
+                document.createElement("button");
+
+            excusedButton.className =
+                "attendance-btn excused-btn";
+
+            excusedButton.textContent =
+                "Уважительная";
+
+            excusedButton.onclick =
+                function() {
+
+                    setAttendance(
+                        student,
+                        "excused"
+                    );
+
+                };
+
+            buttons.appendChild(
+                presentButton
+            );
+
+            buttons.appendChild(
+                absentButton
+            );
+
+            buttons.appendChild(
+                excusedButton
+            );
+
+            buttonsTd.appendChild(
+                buttons
+            );
+
+            const statusTd =
+                document.createElement("td");
+
+            statusTd.id =
+                "status-" + index;
+
+            tr.appendChild(numberTd);
+
+            tr.appendChild(nameTd);
+
+            tr.appendChild(buttonsTd);
+
+            tr.appendChild(statusTd);
+
+
+            tbody.appendChild(tr);
+    
+// Востановление отметки
+
+            if (attendance[student]) {
+
+                updateStudentRow(
+                    student,
+                    index
+                );
+
+            }
+
+        });
+
+        updateSummary();
+
+    }
+
+// Установка отметки
+
+    function setAttendance(student, status) {
+
+        attendance[student] =
+            status;
+
+
+        const students =
+            groups[
+                document.getElementById("group").value
+            ];
+
+        const index =
+            students.indexOf(student);
+
+
+        updateStudentRow(
+            student,
+            index
+        );
+
+        updateSummary();
+
+    }
+
+// Обн
+
+    function updateStudentRow(student, index) {
+
+        const row =
+            document.querySelectorAll(
+                "#studentsTableBody tr"
+            )[index];
+
+
+        if (!row) {
+            return;
+        }
+
+        const buttons =
+            row.querySelectorAll(
+                ".attendance-btn"
+            );
+
+        buttons.forEach(function(button) {
+
+            button.classList.remove(
+                "active"
+            );
+
+        });
+
+        const status =
+            attendance[student];
+
+
+        const statusCell =
+            document.getElementById(
+                "status-" + index
+            );
+
+        if (status === "present") {
+
+            buttons[0].classList.add(
+                "active"
+            );
+
+            statusCell.textContent =
+                "Присутствует";
+
+        }
+
+        else if (status === "absent") {
+
+            buttons[1].classList.add(
+                "active"
+            );
+
+            statusCell.textContent =
+                "Отсутствует";
+
+        }
+
+        else if (status === "excused") {
+
+            buttons[2].classList.add(
+                "active"
+            );
+
+            statusCell.textContent =
+                "Уважительная причина";
+
+        }
+
+        else {
+
+            statusCell.textContent =
+                "Не отмечено";
+
+        }
+
+    }
+
+// Отм всех присутсвующих
+
+    function markAllPresent() {
+
+        const group =
+            document.getElementById("group").value;
+
+
+        if (!group) {
+            return;
+        }
+
+        groups[group].forEach(
+            function(student) {
+
+                attendance[student] =
+                    "present";
+
+            }
+        );
+
+
+        renderStudents();
+
+    }
+
+// Очистить отметки
+
+    function clearAllMarks() {
+
+        attendance = {};
+        renderStudents();
+
+    }
+
+// Итоговые значения
+
+    function updateSummary() {
+
+        let present = 0;
+        let absent = 0;
+        let excused = 0;
+
+        Object.values(attendance).forEach(
+            function(status) {
+
+                if (status === "present") {
+                    present++;
+                }
+
+                if (status === "absent") {
+                    absent++;
+                }
+
+                if (status === "excused") {
+                    excused++;
+                }
+
+            }
+        );
+
+        document.getElementById(
+            "presentCount"
+        ).textContent = present;
+
+        document.getElementById(
+            "absentCount"
+        ).textContent = absent;
+
+        document.getElementById(
+            "excusedCount"
+        ).textContent = excused;
+
+    }
+
+// Сохр
+
+    function saveAttendance() {
+
+        const group =
+            document.getElementById("group").value;
+
+        const subject =
+            document.getElementById("subject").value;
+
+        const date =
+            document.getElementById("lessonDate").value;
+
+
+        if (!group || !subject || !date) {
+
+            alert(
+                "Необходимо выбрать группу, предмет и дату."
+            );
+
+            return;
+        }
+
+        const key =
+            `${group}_${subject}_${date}`;
+
+
+        localStorage.setItem(
+            "attendance_" + key,
+            JSON.stringify(attendance)
+        );
+
+        const message =
+            document.getElementById("message");
+
+
+        message.classList.add("show");
+
+        setTimeout(
+            function() {
+
+                message.classList.remove(
+                    "show"
+                );
+
+            },
+            3000
+        );
+
+    }
+
+// Загрузка сохр данных
+
+    function loadAttendance() {
+
+        const group =
+            document.getElementById("group").value;
+
+        const subject =
+            document.getElementById("subject").value;
+
+        const date =
+            document.getElementById("lessonDate").value;
+
+        const key =
+            `${group}_${subject}_${date}`;
+
+        const saved =
+            localStorage.getItem(
+                "attendance_" + key
+            );
+
+        if (saved) {
+
+            try {
+
+                attendance =
+                    JSON.parse(saved);
+
+            }
+
+            catch {
+
+                attendance = {};
+
+            }
+
+        }
+
+        else {
+
+            attendance = {};
+
+        }
+
+    }
+
+// Автоматическое обн
+
+    document.getElementById("group")
+        .addEventListener(
+            "change",
+            function() {
+
+                if (
+                    document.getElementById(
+                        "tableWrapper"
+                    ).style.display === "block"
+                ) {
+
+                    showAttendance();
+
+                }
+
+            }
+        );
+
+    document.getElementById("subject")
+        .addEventListener(
+            "change",
+            function() {
+
+                if (
+                    document.getElementById(
+                        "tableWrapper"
+                    ).style.display === "block"
+                ) {
+
+                    showAttendance();
+
+                }
+
+            }
+        );
+
+    document.getElementById("lessonDate")
+        .addEventListener(
+            "change",
+            function() {
+
+                if (
+                    document.getElementById(
+                        "tableWrapper"
+                    ).style.display === "block"
+                ) {
+
+                    showAttendance();
+
+                }
+
+            }
+        );
+
+</script>
+
+
+</body>
+
+</html>

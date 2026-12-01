@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оценки студента</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            width: 100%;
+            background-color: #4979bd;
+            color: white;
+            padding: 14px 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .back-link {
+            display: block;
+            width: 100%;
+            margin: 10px 0 15px;
+        }
+
+        .back-button {
+            display: block;
+            width: 180px;
+            height: 45px;
+            margin: 0;
+            padding: 10px;
+            background-color: #4979bd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .back-button:hover {
+            background-color: #3569a8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .profile {
+            width: 100%;
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .profile h2 {
+            margin: 0 0 15px;
+            color: #333;
+            font-size: 23px;
+        }
+
+        .profile p {
+            margin: 10px 0;
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .profile select {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin-top: 7px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .semester-panel {
+            width: 100%;
+            min-height: 55px;
+            background-color: #4a7fc1;
+            color: white;
+            padding: 10px 22px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin: 10px 0 25px;
+            border-radius: 0;
+        }
+
+        .semester-panel strong {
+            font-size: 21px;
+            white-space: nowrap;
+        }
+
+        .semester-panel select {
+            width: 285px;
+            max-width: 100%;
+            height: 40px;
+            padding: 4px 10px;
+            font-size: 16px;
+            background-color: white;
+            color: #222;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .grades-title {
+            margin: 0 0 15px;
+            font-size: 27px;
+        }
+
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            table-layout: fixed;
+        }
+
+        .grades-table th {
+            background-color: #4a7fc1;
+            color: white;
+            padding: 13px;
+            font-size: 18px;
+            border: 1px solid #ddd;
+        }
+
+        .grades-table th:first-child {
+            width: 70%;
+        }
+
+        .grades-table th:last-child {
+            width: 30%;
+        }
+
+        .grades-table td {
+            height: 52px;
+            padding: 12px;
+            text-align: center;
+            font-size: 17px;
+            border: 1px solid #ccc;
+        }
+
+        .grades-table tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .grades-table tbody tr:hover {
+            background-color: #e7eef8;
+        }
+
+        .grade {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 55px;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .grade-5 {
+            color: #16852a;
+        }
+
+        .grade-4 {
+            color: #246db3;
+        }
+
+        .grade-3 {
+            color: #c28500;
+        }
+
+        .grade-2 {
+            color: #c83232;
+        }
+
+        .summary {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .summary-box {
+            flex: 1;
+            min-width: 250px;
+            background-color: #4a7fc1;
+            color: white;
+            padding: 18px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .summary-box span {
+            display: block;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .summary-box strong {
+            font-size: 28px;
+        }
+
+        .archive-button {
+            display: block;
+            width: 300px;
+            max-width: 100%;
+            margin: 25px auto 0;
+            padding: 13px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a7fc1;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .archive-button:hover {
+            background-color: #3569a8;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .archive-year {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            margin: 8px 0;
+            background-color: #f2f2f2;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .archive-year button {
+            padding: 7px 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4a7fc1;
+            color: white;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .close-button {
+            display: block;
+            width: 150px;
+            max-width: 100%;
+            margin: 20px auto 0;
+            padding: 10px;
+            background-color: #555;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            font-size: 18px;
+            color: #666;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 18px;
+            }
+
+            .back-link {
+                width: 100%;
+            }
+
+            .back-button {
+                width: 180px;
+            }
+
+            .profile {
+                padding: 17px;
+            }
+
+            .semester-panel {
+                padding: 10px 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                width: 100%;
+                max-width: 100%;
+                padding: 8px;
+                margin: 0;
+            }
+
+            .header {
+                width: 100%;
+                margin: 0 0 10px;
+                padding: 13px 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .header h1 {
+                width: 100%;
+                margin: 0;
+                text-align: center;
+                font-size: 22px;
+            }
+
+            .back-link {
+                display: block;
+                width: 100%;
+                margin: 0 0 10px;
+            }
+
+            .back-button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 44px;
+                margin: 0;
+                padding: 0;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            .container {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 10px;
+                border-radius: 8px;
+            }
+
+            .profile {
+                width: 100%;
+                padding: 14px;
+                margin: 0 0 12px;
+            }
+
+            .profile h2 {
+                font-size: 21px;
+                margin-bottom: 13px;
+            }
+
+            .profile p {
+                margin: 10px 0;
+                font-size: 16px;
+                line-height: 1.35;
+            }
+
+            .profile select {
+                width: 100%;
+                min-width: 0;
+                height: 46px;
+                margin-top: 6px;
+                padding: 8px 10px;
+                font-size: 15px;
+            }
+
+            .semester-panel {
+                width: 100%;
+                min-height: auto;
+                margin: 0 0 20px;
+                padding: 10px 12px;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+                border-radius: 0;
+            }
+
+            .semester-panel strong {
+                width: 100%;
+                font-size: 18px;
+            }
+
+            .semester-panel select {
+                width: 100%;
+                min-width: 0;
+                height: 44px;
+                font-size: 15px;
+            }
+
+            .grades-title {
+                width: 100%;
+                margin: 0 0 10px;
+                font-size: 24px;
+                text-align: left;
+            }
+
+            .grades-table {
+                width: 100%;
+                margin: 0;
+                table-layout: fixed;
+            }
+
+            .grades-table th {
+                height: 45px;
+                padding: 8px;
+                font-size: 15px;
+            }
+
+            .grades-table th:first-child {
+                width: 62%;
+            }
+
+            .grades-table th:last-child {
+                width: 38%;
+            }
+
+            .grades-table td {
+                height: 50px;
+                padding: 9px 6px;
+                font-size: 15px;
+            }
+
+            .grade {
+                min-width: 60px;
+                font-size: 23px;
+            }
+
+            .summary {
+                width: 100%;
+                margin-top: 15px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .summary-box {
+                width: 100%;
+                min-width: 0;
+                padding: 13px;
+            }
+
+            .summary-box span {
+                font-size: 14px;
+            }
+
+            .summary-box strong {
+                font-size: 24px;
+            }
+
+            .archive-button {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .modal {
+                padding: 10px;
+            }
+
+            .modal-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 17px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 6px;
+            }
+
+            .header {
+                width: 100%;
+                padding: 11px 6px;
+                margin-bottom: 8px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .back-link {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+
+            .back-button {
+                width: 100%;
+                height: 43px;
+                font-size: 14px;
+            }
+
+            .container {
+                width: 100%;
+                padding: 9px;
+                margin: 0;
+            }
+
+            .profile {
+                padding: 13px;
+            }
+
+            .profile h2 {
+                font-size: 20px;
+            }
+
+            .profile p {
+                font-size: 15px;
+                line-height: 1.3;
+            }
+
+            .profile select {
+                height: 45px;
+                font-size: 14px;
+            }
+
+            .semester-panel {
+                padding: 10px;
+                margin-bottom: 18px;
+            }
+
+            .semester-panel strong {
+                font-size: 17px;
+            }
+
+            .semester-panel select {
+                height: 44px;
+                font-size: 14px;
+            }
+
+            .grades-title {
+                font-size: 22px;
+                margin-bottom: 9px;
+            }
+
+            .grades-table th {
+                height: 43px;
+                padding: 7px 4px;
+                font-size: 14px;
+            }
+
+            .grades-table th:first-child {
+                width: 58%;
+            }
+
+            .grades-table th:last-child {
+                width: 42%;
+            }
+
+            .grades-table td {
+                height: 52px;
+                padding: 8px 4px;
+                font-size: 14px;
+            }
+
+            .grade {
+                min-width: 65px;
+                font-size: 24px;
+            }
+
+            .summary-box {
+                padding: 12px;
+            }
+
+            .archive-button {
+                font-size: 15px;
+                padding: 12px;
+            }
+
+            .archive-year {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .archive-year button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding: 5px;
+            }
+
+            .header {
+                padding: 10px 5px;
+            }
+
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .back-button {
+                height: 41px;
+                font-size: 13px;
+            }
+
+            .container {
+                padding: 7px;
+            }
+
+            .profile {
+                padding: 11px;
+            }
+
+            .profile h2 {
+                font-size: 19px;
+            }
+
+            .profile p {
+                font-size: 14px;
+            }
+
+            .profile select {
+                height: 43px;
+                font-size: 13px;
+            }
+
+            .semester-panel {
+                padding: 9px;
+            }
+
+            .semester-panel strong {
+                font-size: 16px;
+            }
+
+            .semester-panel select {
+                height: 42px;
+                font-size: 13px;
+            }
+
+            .grades-title {
+                font-size: 21px;
+            }
+
+            .grades-table th {
+                font-size: 13px;
+            }
+
+            .grades-table td {
+                height: 50px;
+                font-size: 13px;
+            }
+
+            .grade {
+                min-width: 60px;
+                font-size: 23px;
+            }
+        }
+
+        @media (max-height: 600px) and (orientation: landscape) and (max-width: 900px) {
+            body {
+                padding: 6px;
+            }
+
+            .header {
+                padding: 9px 6px;
+                margin-bottom: 7px;
+            }
+
+            .header h1 {
+                font-size: 19px;
+            }
+
+            .back-link {
+                margin-bottom: 7px;
+            }
+
+            .back-button {
+                height: 37px;
+            }
+
+            .container {
+                padding: 8px;
+            }
+
+            .profile {
+                padding: 11px;
+            }
+
+            .profile p {
+                margin: 6px 0;
+            }
+
+            .semester-panel {
+                padding: 8px 10px;
+                margin-bottom: 12px;
+            }
+
+            .semester-panel select {
+                height: 37px;
+            }
+
+            .grades-table th {
+                height: 38px;
+                padding: 5px;
+            }
+
+            .grades-table td {
+                height: 42px;
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Оценки</h1>
+    </header>
+
+    <a href="schedule-student.html" class="back-link">
+        <button class="back-button">&#10094; Назад</button>
+    </a>
+
+    <main class="container">
+
+        <div class="profile">
+            <h2>Профиль студента</h2>
+
+            <p>
+                <strong>ФИО:</strong>
+                Квашнина Яна Михайловна
+            </p>
+
+            <p>
+                <strong>Группа:</strong>
+                ИСиП-309
+            </p>
+
+            <p>
+                <strong>Специальность:</strong>
+                Информационные системы и программирование
+            </p>
+
+            <p>
+                <strong>Предмет:</strong>
+                <select id="subject-select">
+                    <option value="mdk">МДК 11.01</option>
+                    <option value="english">Ин. язык в проф. деятельности</option>
+                    <option value="standart">Стандарт. сертификация</option>
+                    <option value="ks">Компьютерные сети</option>
+                    <option value="lit">Литература</option>
+                    <option value="math">Математика</option>
+                    <option value="propd">ПрОПД</option>
+                    <option value="chislvet">Численные методы</option>
+                </select>
+            </p>
+        </div>
+
+        <div class="semester-panel">
+            <strong>Семестр:</strong>
+
+            <select id="semester-select">
+                <option value="first">2 семестр</option>
+                <option value="second">1 семестр</option>
+            </select>
+        </div>
+
+        <h2 class="grades-title">Оценки</h2>
+
+        <table class="grades-table" id="grades-table">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Оценка</th>
+                </tr>
+            </thead>
+
+            <tbody></tbody>
+        </table>
+
+        <div class="summary">
+            <div class="summary-box">
+                <span>Количество оценок</span>
+                <strong id="grades-count">0</strong>
+            </div>
+
+            <div class="summary-box">
+                <span>Средний балл</span>
+                <strong id="average-grade">—</strong>
+            </div>
+        </div>
+
+        <button class="archive-button" onclick="openArchive()">
+            Архив оценок
+        </button>
+
+    </main>
+
+    <div class="modal" id="archiveModal">
+        <div class="modal-content">
+
+            <h2>Архив оценок</h2>
+
+            <div class="archive-year">
+                <span>2024–2025 учебный год</span>
+                <button onclick="showArchive('2024-2025')">
+                    Открыть
+                </button>
+            </div>
+
+            <div class="archive-year">
+                <span>2025–2026 учебный год</span>
+                <button onclick="showArchive('2025-2026')">
+                    Открыть
+                </button>
+            </div>
+
+            <div class="archive-year">
+                <span>2026–2027 учебный год</span>
+                <button onclick="showArchive('2026-2027')">
+                    Открыть
+                </button>
+            </div>
+
+            <button class="close-button" onclick="closeArchive()">
+                Закрыть
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        const gradesData = {
+            first: {
+                mdk: [
+                    { date: "20.01.2026", grade: 4 },
+                    { date: "16.05.2026", grade: 4 },
+                    { date: "25.05.2026", grade: 5 },
+                    { date: "02.06.2026", grade: 4 }
+                ],
+                english: [
+                    { date: "21.01.2026", grade: 5 },
+                    { date: "04.02.2026", grade: 4 },
+                    { date: "18.02.2026", grade: 5 }
+                ],
+                standart: [
+                    { date: "25.01.2026", grade: 4 },
+                    { date: "15.02.2026", grade: 5 }
+                ],
+                ks: [
+                    { date: "30.01.2026", grade: 5 },
+                    { date: "13.02.2026", grade: 4 },
+                    { date: "20.02.2026", grade: 5 }
+                ],
+                lit: [
+                    { date: "27.01.2026", grade: 5 },
+                    { date: "10.02.2026", grade: 4 }
+                ],
+                math: [
+                    { date: "28.01.2026", grade: 4 },
+                    { date: "11.02.2026", grade: 4 },
+                    { date: "25.02.2026", grade: 5 }
+                ],
+                propd: [
+                    { date: "29.01.2026", grade: 5 },
+                    { date: "12.02.2026", grade: 4 }
+                ],
+                chislvet: [
+                    { date: "30.01.2026", grade: 4 },
+                    { date: "27.02.2026", grade: 5 }
+                ]
+            },
+
+            second: {
+                mdk: [
+                    { date: "10.09.2026", grade: 5 },
+                    { date: "24.09.2026", grade: 4 },
+                    { date: "08.10.2026", grade: 5 },
+                    { date: "22.10.2026", grade: 5 }
+                ],
+                english: [
+                    { date: "11.09.2026", grade: 4 },
+                    { date: "25.09.2026", grade: 5 },
+                    { date: "09.10.2026", grade: 5 }
+                ],
+                standart: [
+                    { date: "14.09.2026", grade: 5 },
+                    { date: "28.09.2026", grade: 4 }
+                ],
+                ks: [
+                    { date: "16.09.2026", grade: 4 },
+                    { date: "30.09.2026", grade: 5 },
+                    { date: "14.10.2026", grade: 5 }
+                ],
+                lit: [
+                    { date: "18.09.2026", grade: 5 },
+                    { date: "02.10.2026", grade: 5 }
+                ],
+                math: [
+                    { date: "21.09.2026", grade: 4 },
+                    { date: "05.10.2026", grade: 5 },
+                    { date: "19.10.2026", grade: 4 }
+                ],
+                propd: [
+                    { date: "23.09.2026", grade: 5 },
+                    { date: "07.10.2026", grade: 4 }
+                ],
+                chislvet: [
+                    { date: "25.09.2026", grade: 4 },
+                    { date: "09.10.2026", grade: 5 }
+                ]
+            }
+        };
+
+        const semesterSelect = document.getElementById("semester-select");
+        const subjectSelect = document.getElementById("subject-select");
+        const tableBody = document.querySelector("#grades-table tbody");
+        const averageGrade = document.getElementById("average-grade");
+        const gradesCount = document.getElementById("grades-count");
+
+        function updateGradesTable() {
+            const semester = semesterSelect.value;
+            const subject = subjectSelect.value;
+            const grades = gradesData[semester]?.[subject] || [];
+
+            tableBody.innerHTML = "";
+            gradesCount.textContent = grades.length;
+
+            if (grades.length === 0) {
+                averageGrade.textContent = "—";
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td colspan="2" class="empty-message">
+                        По выбранному предмету оценок пока нет.
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+                return;
+            }
+
+            let sum = 0;
+
+            grades.forEach(item => {
+                sum += Number(item.grade);
+            });
+
+            averageGrade.textContent = (sum / grades.length).toFixed(2);
+
+            grades.forEach(item => {
+                const row = document.createElement("tr");
+
+                let gradeClass = "";
+
+                if (item.grade === 5) {
+                    gradeClass = "grade-5";
+                } else if (item.grade === 4) {
+                    gradeClass = "grade-4";
+                } else if (item.grade === 3) {
+                    gradeClass = "grade-3";
+                } else if (item.grade === 2) {
+                    gradeClass = "grade-2";
+                }
+
+                row.innerHTML = `
+                    <td>${item.date}</td>
+                    <td>
+                        <span class="grade ${gradeClass}">
+                            ${item.grade}
+                        </span>
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        }
+
+        semesterSelect.addEventListener("change", updateGradesTable);
+        subjectSelect.addEventListener("change", updateGradesTable);
+
+        function openArchive() {
+            document.getElementById("archiveModal").style.display = "flex";
+        }
+
+        function closeArchive() {
+            document.getElementById("archiveModal").style.display = "none";
+        }
+
+        function showArchive(year) {
+            alert("Открыт архив оценок за " + year + " учебный год.");
+        }
+
+        window.addEventListener("click", function(event) {
+            const modal = document.getElementById("archiveModal");
+
+            if (event.target === modal) {
+                closeArchive();
+            }
+        });
+
+        updateGradesTable();
+    </script>
+
+</body>
+</html>

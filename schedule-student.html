@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Окно расписания студента</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+      }
+
+      header {
+        background-color: #4979bd;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        border-radius: 8px;
+      }
+
+.main-nav {
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+}
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.nav-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.main-nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    min-height: 40px;
+    background-color: #4979bd;
+    text-decoration: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+}
+
+.main-nav a:hover {
+    background-color: #0056b3;
+}
+
+.nav-left a:nth-child(1) {
+    min-width: 125px;
+}
+
+.nav-left a:nth-child(2) {
+    min-width: 90px;
+}
+
+.nav-left a:nth-child(3) {
+    min-width: 155px;
+}
+
+.nav-center a {
+    min-width: 400px;
+}
+
+.nav-right a {
+    min-width: 260px;
+}
+
+.nav-right img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+
+      th {
+        background-color: #4979bd;
+        color: white;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      .btn {
+        width: 56%;
+        padding: 10px;
+        background-color: #4979bd;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background-color: #0056b3;
+      }
+      
+      .list-conteiner {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        background: #4979bd;
+        text-align: center;
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        max-width: 100%;
+        margin: auto;
+      }
+       select,input {
+            height: 40px;
+            min-width: 190px;
+            padding: 0 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            background-color: white;
+        }
+
+       
+@media (max-width: 900px) {
+  body {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  .main-nav {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .nav-left,
+  .nav-center,
+  .nav-right {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-left a,
+  .nav-center a,
+  .nav-right a {
+    min-width: auto !important;
+  }
+
+  .nav-center a {
+    width: 100%;
+  }
+
+  .nav-right img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .list-conteiner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  select,
+  input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .schedule {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  header {
+    padding: 12px 10px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+
+  .main-nav {
+    margin: 12px 0;
+    gap: 7px;
+  }
+
+  .nav-left,
+  .nav-center,
+  .nav-right {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .main-nav a {
+    width: 100%;
+    min-width: 0 !important;
+    min-height: 42px;
+    padding: 9px;
+    font-size: 14px;
+  }
+
+  .nav-right {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav-right a {
+    width: auto;
+    flex: 1;
+  }
+
+  .nav-right img {
+    width: 40px;
+    height: 40px;
+  }
+
+  #schedule h2,
+  #grades h2 {
+    font-size: 21px;
+  }
+
+  .list-conteiner {
+    padding: 10px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .list-conteiner label {
+    font-size: 15px;
+  }
+
+  select,
+  input {
+    width: 9%;
+    min-width: 0;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .schedule {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 800px;
+    margin-top: 15px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 11px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  body {
+    padding: 7px;
+  }
+
+  header h1 {
+    font-size: 19px;
+  }
+
+  .main-nav a {
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  .nav-right {
+    flex-wrap: nowrap;
+  }
+
+  .nav-right a {
+    font-size: 12px;
+  }
+
+  .nav-right img {
+    width: 35px;
+    height: 35px;
+  }
+
+  #schedule h2,
+  #grades h2 {
+    font-size: 19px;
+  }
+
+  .list-conteiner {
+    padding: 8px;
+  }
+
+  .list-conteiner label {
+    font-size: 14px;
+  }
+
+  table {
+    min-width: 750px;
+  }
+
+  th,
+  td {
+    padding: 7px;
+    font-size: 12px;
+  }
+
+  .btn {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  body {
+    padding: 10px;
+  }
+
+  header {
+    padding: 8px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  .main-nav {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    margin: 10px 0;
+  }
+
+  .nav-left {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-center,
+  .nav-right {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .main-nav a {
+    min-height: 38px;
+    padding: 7px;
+    font-size: 13px;
+  }
+
+  .list-conteiner {
+    grid-template-columns: auto 1fr;
+    padding: 8px;
+  }
+
+  table {
+    min-width: 800px;
+  }
+}
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Электронный дневник колледжа</h1>
+    </header>
+
+   <nav class="main-nav">
+  <div class="nav-left">
+
+    <a href="schedule-student.html">
+      Расписание
+    </a>
+
+    <a href="evaluations-student.html">
+      Оценки
+    </a>
+
+    <a href="attendance.html">
+      Посещаемость
+    </a>
+
+  </div>
+  <div class="nav-center">
+
+    <a href="educationalMaterials-student.html">
+      Учебные материалы
+    </a>
+
+  </div>
+
+  <div class="nav-right">
+    <a href="profile.html">
+      Квашнина Яна ИСиП-309(п)
+    </a>
+
+    <img
+      src="img\Component 1.png"
+      alt="иконка ЕКИТ"
+    >
+
+  </div>
+
+</nav>
+
+    <section id="schedule">
+      <h2>Расписание занятий</h2>
+      <div class="schedule-container">
+        <div class="list-conteiner">
+          <label for="weekInput">Выберите неделю:</label>
+          <input type="week" id="weekInput" onchange="updateSchedule()" />
+        </div>
+
+        <div class="schedule" id="schedule">
+          <table id="scheduleTable">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Понедельник</th>
+                <th>Вторник</th>
+                <th>Среда</th>
+                <th>Четверг</th>
+                <th>Пятница</th>
+                <th style="background-color: #0056b3">Время</th>
+                <th style="background-color: #0056b3">Суббота</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>08:30 - 09:50</td>
+                <td>Математика</td>
+                <td>Физика</td>
+                <td>МДК 11.01</td>
+                <td>Диск. математика</td>
+                <td>Физкультура</td>
+                <td>8:30 - 9:30</td>
+                <td>Операц. системы и среды</td>
+              </tr>
+              <tr>
+                <td>10:00 - 11:20</td>
+                <td>Компьютерные сети</td>
+                <td>Численные методы</td>
+                <td>Биология</td>
+                <td>Литература</td>
+                <td>Физкультура</td>
+                <td>9:40 - 10:40</td>
+                <td>Ин. язык в проф. деятельности</td>
+              </tr>
+              <tr>
+                <td>12:00 - 13:20</td>
+                <td>Ин. язык в проф. деятельности</td>
+                <td>Эл. высшей математики</td>
+                <td>Диск. математика</td>
+                <td>Русский язык</td>
+                <td>Стандарт. сертификация</td>
+                <td>10:50 - 11:50</td>
+                <td>ПрОПД</td>
+              </tr>
+              <tr>
+                <td>13:30 - 14:50</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>12:10 - 13:10</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>15:10 - 16:30</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>13:20 - 14:20</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>16:40 - 18:00</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>14:30 - 15:30</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div id="grades">
+      <h2>Календарь</h2>
+      <a href="calendar-student.html"
+        ><button type="button" class="btn">Просмотр календаря(2026)</button></a
+      >
+    </div>
+
+    <script>
+
+      // Данные для таблицы
+      const scheduleData = {
+        "2026-W33": [
+          [
+            "08:30 - 09:50",
+            "Математика",
+            "Физика",
+            "МДК 11.01",
+            "Диск. математика",
+            "Физкультура",
+            "8:30 - 9:30",
+            "Операц. системы и среды",
+          ],
+          [
+            "10:00 - 11:20",
+            "Компьютерные сети",
+            "Численные методы",
+            "Биология",
+            "Литература",
+            "Физкультура",
+            "9:40 - 10:40",
+            "Ин. язык в проф. деятельности",
+          ],
+          [
+            "12:00 - 13:20",
+            "Ин. язык в проф. деятельности",
+            "Эл. высшей математики",
+            "Диск. математика",
+            "Русский язык",
+            "Стандарт. сертификация",
+            "10:50 - 11:50",
+            "ПрОПД",
+          ],
+          ["13:30 - 14:50", "-", "-", "-", "-", "-", "12:10 - 13:10", "-"],
+          ["15:10 - 16:30", "-", "-", "-", "-", "-", "13:20 - - 14:20", "-"],
+          ["16:40 - 18:00", "-", "-", "-", "-", "-", "14:30 - 15:30", "-"],
+        ],
+        "2026-W34": [
+          [
+            "08:30 - 09:50",
+            "-",
+            "Компьютерные сети",
+            "Численные методы",
+            "Диск. математика",
+            "Физкультура",
+            "8:30 - 9:30",
+            "ПрОПД",
+          ],
+          [
+            "10:00 - 11:20",
+            "Диск. математика",
+            "Физкультура",
+            "Операц. системы и среды",
+            "Стандарт. сертификация",
+            "Физкультура",
+            "9:40 - 10:40",
+            "ПрОПД",
+          ],
+          [
+            "12:00 - 13:20",
+            "Ин. язык в проф. деятельности",
+            "Эл. высшей математики",
+            "ОБЗиР",
+            "Русский язык",
+            "Литература",
+            "10:50 - 11:50",
+            "МДК 11.01",
+          ],
+          [
+            "13:30 - 14:50",
+            "Русский язык",
+            "-",
+            "-",
+            "-",
+            "-",
+            "12:10 - 13:10",
+            "-",
+          ],
+          ["15:10 - 16:30", "-", "-", "-", "-", "-", "13:20 - - 14:20", "-"],
+          ["16:40 - 18:00", "-", "-", "-", "-", "-", "14:30 - 15:30", "-"],
+        ],
+
+        "2026-W35": [
+          [
+            "08:30 - 09:50",
+            "МДК 12.01",
+            "Физкультура",
+            "Физика",
+            "Математика",
+            "Русский язык",
+            "8:30 - 9:30",
+            "-",
+          ],
+          [
+            "10:00 - 11:20",
+            "Математика",
+            "Русский язык",
+            "Литература",
+            "Численные методы",
+            "Химия",
+            "9:40 - 10:40",
+            "-",
+          ],
+          [
+            "12:00 - 13:20",
+            "Физкультура",
+            "ПрОПД",
+            "ОБЗиР",
+            "МДК 11.01",
+            "Численные методы",
+            "10:50 - 11:50",
+            "-",
+          ],
+          [
+            "13:30 - 14:50",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "12:10 - 13:10",
+            "Физкультура",
+          ],
+          ["15:10 - 16:30", "-", "-", "-", "-", "-", "13:20 - - 14:20", "Физкультура"],
+          ["16:40 - 18:00", "-", "-", "-", "-", "-", "14:30 - 15:30", "Литература"],
+        ],
+
+        "2026-W36": [
+          [
+            "08:30 - 09:50",
+            "Русский язык",
+            "-",
+            "Биология",
+            "Диск. математика",
+            "МДК 01.01",
+            "8:30 - 9:30",
+            "Химия",
+          ],
+          [
+            "10:00 - 11:20",
+            "Диск. математика",
+            "ОБЗиР",
+            "Операц. системы и среды",
+            "Стандарт. сертификация",
+            "Математика",
+            "9:40 - 10:40",
+            "Ин. язык в проф. деятельности",
+          ],
+          [
+            "12:00 - 13:20",
+            "Эл. высшей математики",
+            "История",
+            "Физика",
+            "Численные методы",
+            "Биология",
+            "10:50 - 11:50",
+            "Основы философии",
+          ],
+          [
+            "13:30 - 14:50",
+            "-",
+            "-",
+            "МДК 11.01",
+            "-",
+            "-",
+            "12:10 - 13:10",
+            "-",
+          ],
+          ["15:10 - 16:30", "-", "-", "-", "-", "-", "13:20 - - 14:20", "-"],
+          ["16:40 - 18:00", "-", "-", "-", "-", "-", "14:30 - 15:30", "-"],
+        ],
+
+
+
+
+
+        "2026-W42": [
+          [
+            "08:30 - 09:50",
+            "Математика",
+            "Физкультура",
+            "Экономка отрасли",
+            "Литература",
+            "Основы философии",
+            "8:30 - 9:30",
+            "Физика",
+          ],
+          [
+            "10:00 - 11:20",
+            "Стандарт. сертификация",
+            "ПрОПД",
+            "МДК 01.02",
+            "Биология",
+            "ОБЗиР",
+            "9:40 - 10:40",
+            "Физика",
+          ],
+          [
+            "12:00 - 13:20",
+            "История",
+            "Ин. язык в проф. деятельности",
+            "Русский язык",
+            "Численные методы",
+            "МДК 11.01",
+            "10:50 - 11:50",
+            "Физика",
+          ],
+          [
+            "13:30 - 14:50",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "12:10 - 13:10",
+            "-",
+          ],
+          ["15:10 - 16:30", "-", "-", "-", "-", "-", "13:20 - - 14:20", "-"],
+          ["16:40 - 18:00", "-", "-", "-", "-", "-", "14:30 - 15:30", "-"],
+        ],
+         "2026-W43": [
+          [
+            "08:30 - 09:50",
+            "-",
+            "Литература",
+            "Численные методы",
+            "История",
+            "Математика",
+            "8:30 - 9:30",
+            "Экономика острасли",
+          ],
+          [
+            "10:00 - 11:20",
+            "-",
+            "МДК 11.01",
+            "Основы философии",
+            "Стандарт. сетификация",
+            "Биология",
+            "9:40 - 10:40",
+            "Экономика отрасли",
+          ],
+          [
+            "12:00 - 13:20",
+            "-",
+            "Эл. высшей математики",
+            "Литература",
+            "Операц. системы и среды",
+            "История",
+            "10:50 - 11:50",
+            "Химия",
+          ],
+          [
+            "13:30 - 14:50",
+            "Русский язык",
+            "-",
+            "-",
+            "-",
+            "-",
+            "12:10 - 13:10",
+            "-",
+          ],
+          ["15:10 - 16:30", "МДК 01.02", "-", "-", "-", "-", "13:20 - - 14:20", "-"],
+          ["16:40 - 18:00", "ФИзкультура", "-", "-", "-", "-", "14:30 - 15:30", "-"],
+        ],
+
+           "2026-W44": [
+          [
+            "08:30 - 09:50",
+            "Русский язык",
+            "МДК 11.01",
+            "Основы философии",
+            "ОБЗиР",
+            "Экономика отрасли",
+            "8:30 - 9:30",
+            "-",
+          ],
+          [
+            "10:00 - 11:20",
+            "История",
+            "Литература",
+            "Химия",
+            "Операц. системы и среды",
+            "Русский язык",
+            "9:40 - 10:40",
+            "МДК 11.01",
+          ],
+          [
+            "12:00 - 13:20",
+            "Диск. математика",
+            "Физика",
+            "Экономика отрасли",
+            "Химия",
+            "Основы философии",
+            "10:50 - 11:50",
+            "Химия",
+          ],
+          [
+            "13:30 - 14:50",
+            "-",
+            "Русский чзык",
+            "-",
+            "-",
+            "-",
+            "12:10 - 13:10",
+            "-",
+          ],
+          ["15:10 - 16:30", "-", "-", "-", "-", "-", "13:20 - - 14:20", "-"],
+          ["16:40 - 18:00", "-", "-", "-", "-", "-", "14:30 - 15:30", "-"],
+        ],
+
+          "2026-W45": [
+          [
+            "08:30 - 09:50",
+            "Литература",
+            "Ин. язык в проф. деятельности",
+            "Физкультура",
+            "ПрОПД",
+            "Биология",
+            "8:30 - 9:30",
+            "История",
+          ],
+          [
+            "10:00 - 11:20",
+            "Математика",
+            "Численные методы",
+            "Экономика отрасли",
+            "Диск. математика",
+            "ОБЗиР",
+            "9:40 - 10:40",
+            "Химия",
+          ],
+          [
+            "12:00 - 13:20",
+            "МДК 01.01",
+            "Русский язык",
+            "Стандарт. сертификация",
+            "Физкультура",
+            "Численные методы",
+            "10:50 - 11:50",
+            "Химия",
+          ],
+          [
+            "13:30 - 14:50",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "12:10 - 13:10",
+            "-",
+          ],
+          ["15:10 - 16:30", "-", "-", "-", "-", "-", "13:20 - - 14:20", "-"],
+          ["16:40 - 18:00", "-", "-", "-", "-", "-", "14:30 - 15:30", "-"],
+        ],
+        
+      };
+
+      function updateSchedule() {
+        const weekInput = document.getElementById("weekInput").value;
+        const scheduleTableBody = document.querySelector(
+          "#scheduleTable tbody",
+        );
+        scheduleTableBody.innerHTML = ""; // Очистить текущее расписание
+
+        if (scheduleData[weekInput]) {
+          scheduleData[weekInput].forEach((entry) => {
+            const row = document.createElement("tr");
+            entry.forEach((cell) => {
+              const td = document.createElement("td");
+              td.textContent = cell;
+              row.appendChild(td);
+            });
+            scheduleTableBody.appendChild(row);
+          });
+        } else {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = 8; // Занять все столбцы
+          cell.textContent = "Расписание не найдено для выбранной недели.";
+          row.appendChild(cell);
+          scheduleTableBody.appendChild(row);
+        }
+      }
+    </script>
+  </body>
+</html>

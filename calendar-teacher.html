@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Рабочий календарь преподавателя</title>
+
+
+    <style>
+  body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+
+        }
+        header {
+
+            background-color: #4979bd;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border-radius: 8px;
+
+        }
+
+        .back-btn {
+
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            background-color: #4979bd;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+
+        }
+
+        .back-btn:hover {
+
+            background-color: #3568ad;
+
+        }
+
+        .calendar-container {
+
+            box-shadow:0 3px 15px rgba(0, 0, 0, 0.12);
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .month-header {
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #4979bd;
+            border-radius: 8px;
+            padding: 5px 10px;
+
+        }
+
+        .month-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 25px;
+        }
+
+
+        .month-btn {
+            width: 42px;
+            height: 38px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4979bd;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .month-btn:hover {
+            background-color: #3568ad;
+        }
+
+
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+
+        }
+
+        .calendar th {
+
+            background-color: #4979bd;
+            color: white;
+            padding: 12px;
+            border: 1px solid #ddd;
+
+        }
+
+
+        .calendar td {
+
+            height: 110px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+            padding: 8px;
+            position: relative;
+            background-color: white;
+            cursor: pointer;
+            transition: 0.15s;
+
+        }
+
+
+        .calendar td:hover {
+
+            background-color: #f0f5fb;
+
+        }
+
+        .day-number {
+
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+
+        }
+
+        .saturday {
+
+            background-color: #f8fbff !important;
+
+        }
+
+        .sunday {
+
+            background-color: #eeeeee !important;
+
+            color: #888;
+
+        }
+        .important-day {
+
+            border: 3px solid #f0ad4e !important;
+            background-color: #fff9ed !important;
+
+        }
+
+        .important-mark {
+
+            position: absolute;
+            top: 5px;
+            right: 7px;
+            font-size: 17px;
+            color: #f0ad4e;
+
+        }
+
+        .event {
+
+            display: block;
+            padding: 4px 6px;
+            margin-top: 3px;
+            border-radius: 4px;
+            font-size: 11px;
+            line-height: 1.2;
+
+        }
+
+        .holiday {
+
+            background-color: #f8d7da;
+            color: #721c24;
+
+        }
+
+        .attestation {
+
+            background-color: #e2d9f3;
+            color: #4a2a70;
+
+        }
+        .exam {
+
+            background-color: #ffe5cc;
+            color: #8a4b08;
+
+        }
+
+        .coursework {
+
+            background-color: #d4edda;
+            color: #155724;
+
+        }
+
+
+        .diploma {
+
+            background-color: #cfe2ff;
+            color: #084298;
+
+        }
+
+        .consultation {
+
+            background-color: #fff3cd;
+            color: #856404;
+
+        }
+
+        .department {
+
+            background-color: #d9edf7;
+            color: #31708f;
+
+        }
+
+        .methodical {
+
+            background-color: #e8e8e8;
+            color: #444;
+
+        }
+
+        .reports {
+
+            background-color: #dff0d8;
+            color: #3c763d;
+
+        }
+
+        .pedcouncil {
+
+            background-color: #eadcf8;
+            color: #59317c;
+
+        }
+
+        .note-preview {
+
+            display: block;
+            margin-top: 5px;
+            padding: 4px 6px;
+            background-color: #fff3cd;
+            color: #856404;
+            border-radius: 4px;
+            font-size: 11px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+        }
+
+        .legend {
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+
+        }
+
+        .legend-item {
+
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+            font-size: 13px;
+
+        }
+
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 3px;
+
+        }
+
+        .legend-holiday {
+
+            background-color: #f8d7da;
+
+        }
+
+        .legend-attestation {
+
+            background-color: #e2d9f3;
+
+        }
+
+        .legend-exam {
+
+            background-color: #ffe5cc;
+
+        }
+
+        .legend-coursework {
+
+            background-color: #d4edda;
+
+        }
+
+        .legend-diploma {
+
+            background-color: #cfe2ff;
+
+        }
+
+        .legend-consultation {
+
+            background-color: #fff3cd;
+
+        }
+
+        .legend-department {
+
+            background-color: #d9edf7;
+
+        }
+
+        .legend-methodical {
+
+            background-color: #e8e8e8;
+
+        }
+
+        .legend-reports {
+
+            background-color: #dff0d8;
+
+        }
+
+        .legend-pedcouncil {
+
+            background-color: #eadcf8;
+
+        }
+
+        .legend-sunday {
+
+            background-color: #eeeeee;
+
+        }
+
+        .legend-important {
+
+            background-color: #fff3cd;
+
+        }
+        .info {
+
+            margin-top: 20px;
+            padding: 12px 15px;
+            background-color: #f5f8fc;
+            border-left: 4px solid #4979bd;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.5;
+
+        }
+
+        .modal {
+
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.45);
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .modal-content {
+
+            background-color: white;
+            width: 450px;
+            max-width: 90%;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+
+        }
+
+        .modal-content h2 {
+
+            margin-top: 0;
+            color: #315f9d;
+
+        }
+
+        .modal-date {
+
+            color: #666;
+            margin-bottom: 15px;
+
+        }
+
+        .modal-label {
+
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+
+        }
+
+
+        .note-input {
+
+            width: 100%;
+            min-height: 100px;
+            resize: vertical;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+
+        }
+
+
+        .note-input:focus {
+
+            outline: none;
+            border-color: #4979bd;
+
+        }
+
+        .important-checkbox {
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 15px 0;
+            cursor: pointer;
+
+        }
+
+        .important-checkbox input {
+
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+
+        }
+
+        .modal-buttons {
+
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+
+        }
+
+        .save-btn,
+        .cancel-btn,
+        .delete-btn {
+
+            border: none;
+            border-radius: 5px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 14px;
+
+        }
+
+        .save-btn {
+
+            background-color: #4979bd;
+            color: white;
+
+        }
+
+
+        .save-btn:hover {
+
+            background-color: #3568ad;
+
+        }
+
+
+        .cancel-btn {
+
+            background-color: #ddd;
+            color: #333;
+
+        }
+
+
+        .delete-btn {
+
+            background-color: #dc3545;
+            color: white;
+            margin-right: auto;
+
+        }
+
+        .delete-btn:hover {
+
+            background-color: #b02a37;
+
+        }
+
+        * {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+header {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 16px 20px;
+    overflow-wrap: anywhere;
+}
+
+header h1 {
+    margin: 8px 0;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.25;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0;
+}
+
+.back-btn {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 18px;
+    text-align: center;
+}
+
+.calendar-container {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+}
+
+.month-header {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    justify-content: initial;
+    gap: 12px;
+    width: 100%;
+}
+
+.month-header h2 {
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.month-btn {
+    width: 42px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.calendar {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.calendar th {
+    padding: 10px 4px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.calendar td {
+    height: 100px;
+    padding: 7px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.day-number {
+    position: relative;
+    padding-right: 15px;
+    font-size: 15px;
+}
+
+.important-mark {
+    top: 2px;
+    right: 2px;
+    font-size: 14px;
+}
+
+.event,
+.note-preview {
+    max-width: 100%;
+    padding: 4px;
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.legend-item {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    padding: 7px 9px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.legend-color {
+    flex: 0 0 18px;
+}
+
+.info {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.modal {
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.note-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100px;
+    box-sizing: border-box;
+}
+
+.modal-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.modal-buttons button {
+    min-height: 40px;
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+    body {
+        padding: 14px;
+    }
+
+    .container {
+        margin: 18px auto;
+    }
+
+    .calendar-container {
+        padding: 16px;
+    }
+
+    .calendar td {
+        height: 90px;
+        padding: 5px;
+    }
+
+    .calendar th {
+        padding: 9px 3px;
+        font-size: 13px;
+    }
+
+    .event,
+    .note-preview {
+        font-size: 10px;
+        padding: 3px;
+    }
+
+    .legend-item {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        width: 100%;
+        padding: 12px 10px;
+        border-radius: 7px;
+    }
+
+    header h1 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .container {
+        width: 100%;
+        margin: 14px auto;
+    }
+
+    .back-btn {
+        width: 100%;
+        margin: 0 auto 14px;
+        padding: 11px 12px;
+        text-align: center;
+    }
+
+    .calendar-container {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .month-header {
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        gap: 6px;
+        margin-bottom: 12px;
+        padding: 4px;
+    }
+
+    .month-header h2 {
+        font-size: 17px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .month-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .calendar {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .calendar th {
+        padding: 8px 1px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .calendar td {
+        height: 76px;
+        padding: 3px;
+    }
+
+    .day-number {
+        margin-bottom: 3px;
+        padding-right: 12px;
+        font-size: 12px;
+    }
+
+    .important-mark {
+        top: 1px;
+        right: 1px;
+        font-size: 10px;
+    }
+
+    .event,
+    .note-preview {
+        margin-top: 3px;
+        padding: 3px 2px;
+        font-size: 8px;
+        line-height: 1.15;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .legend {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+        margin-top: 16px;
+    }
+
+    .legend-item {
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .legend-color {
+        width: 16px;
+        height: 16px;
+        flex-basis: 16px;
+    }
+
+    .info {
+        margin-top: 14px;
+        padding: 10px;
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .modal {
+        align-items: center;
+        padding: 10px;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 20px);
+        padding: 16px;
+        border-radius: 8px;
+    }
+
+    .modal-content h2 {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .modal-date {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .modal-label {
+        font-size: 14px;
+    }
+
+    .note-input {
+        min-height: 110px;
+        font-size: 14px;
+    }
+
+    .important-checkbox {
+        align-items: flex-start;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .important-checkbox input {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .modal-buttons {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .modal-buttons button {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .delete-btn {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .cancel-btn {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .save-btn {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 7px;
+    }
+
+    header {
+        padding: 10px 7px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .calendar-container {
+        padding: 7px;
+    }
+
+    .month-header {
+        grid-template-columns: 31px minmax(0, 1fr) 31px;
+        gap: 4px;
+        padding: 3px;
+    }
+
+    .month-header h2 {
+        font-size: 15px;
+    }
+
+    .month-btn {
+        width: 31px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .calendar th {
+        padding: 7px 0;
+        font-size: 10px;
+    }
+
+    .calendar td {
+        height: 66px;
+        padding: 2px;
+    }
+
+    .day-number {
+        font-size: 11px;
+    }
+
+    .event,
+    .note-preview {
+        padding: 2px 1px;
+        font-size: 7px;
+    }
+
+    .legend-item {
+        font-size: 11px;
+    }
+
+    .modal-content {
+        padding: 12px;
+    }
+
+    .modal-content h2 {
+        font-size: 18px;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: 8px;
+    }
+
+    header {
+        padding: 6px 10px;
+    }
+
+    header h1 {
+        margin: 4px 0;
+        font-size: 19px;
+    }
+
+    .container {
+        margin: 10px auto;
+    }
+
+    .back-btn {
+        margin-bottom: 8px;
+        padding: 7px 12px;
+    }
+
+    .calendar-container {
+        padding: 9px;
+    }
+
+    .month-header {
+        margin-bottom: 8px;
+    }
+
+    .month-header h2 {
+        font-size: 16px;
+    }
+
+    .calendar td {
+        height: 62px;
+        padding: 3px;
+    }
+
+    .event,
+    .note-preview {
+        padding: 2px;
+        font-size: 8px;
+    }
+
+    .legend {
+        margin-top: 10px;
+    }
+
+    .modal {
+        align-items: flex-start;
+    }
+
+    .modal-content {
+        max-height: calc(100dvh - 16px);
+        padding: 12px;
+    }
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+ <header>
+        <h1>
+            Рабочий календарь преподавателя
+        </h1>
+    </header>
+
+<div class="container">
+
+    <a
+        href="schedule-teacher.html"
+        class="back-btn">
+        &#10094; Назад
+    </a>
+
+
+    <div class="calendar-container">
+
+        <div class="month-header">
+
+            <button
+                class="month-btn"
+                id="prevBtn">
+                &#10094;
+            </button>
+
+
+            <h2 id="monthTitle">
+                Январь 2026
+            </h2>
+
+
+            <button
+                class="month-btn"
+                id="nextBtn">
+                &#10095;
+            </button>
+
+        </div>
+
+        <table class="calendar">
+
+            <thead>
+
+                <tr>
+
+                    <th>Пн</th>
+                    <th>Вт</th>
+                    <th>Ср</th>
+                    <th>Чт</th>
+                    <th>Пт</th>
+                    <th>Сб</th>
+                    <th>Вс</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="calendarBody">
+
+            </tbody>
+
+        </table>
+
+        <div class="legend">
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-sunday">
+                </span>
+
+                Воскресенье — выходной
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-holiday">
+                </span>
+
+                Праздник
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-attestation">
+                </span>
+
+                Аттестация
+
+            </div>
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-exam">
+                </span>
+
+                Экзамен / зачёт
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-coursework">
+                </span>
+
+                Проверка курсовых
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-diploma">
+                </span>
+
+                ВКР / диплом
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-consultation">
+                </span>
+
+                Консультация
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-department">
+                </span>
+
+                Кафедра
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-methodical">
+                </span>
+
+                Методическая работа
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-reports">
+                </span>
+
+                Ведомости / отчётность
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-pedcouncil">
+                </span>
+
+                Педсовет
+
+            </div>
+
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-color legend-important">
+                </span>
+
+                Моя заметка
+
+            </div>
+
+
+        </div>
+
+        <div class="info">
+
+            <b>Подсказка:</b>
+
+            нажмите на любой день, чтобы добавить
+            личную заметку или отметить дату как важную.
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<div
+    class="modal"
+    id="noteModal">
+
+    <div class="modal-content">
+
+
+        <h2>
+            Рабочая заметка
+        </h2>
+
+        <div
+            class="modal-date"
+            id="selectedDate">
+
+        </div>
+
+        <label class="modal-label">
+
+            Текст заметки
+
+        </label>
+
+        <textarea
+            class="note-input"
+            id="noteInput"
+            placeholder="Например: проверить работы группы, подготовить ведомость и т.д">
+        </textarea>
+
+        <label class="important-checkbox">
+
+            <input
+                type="checkbox"
+                id="importantCheckbox">
+
+
+            <span>
+
+                Отметить день как важный ⭐
+
+            </span>
+
+        </label>
+
+        <div class="modal-buttons">
+
+            <button
+                class="delete-btn"
+                id="deleteBtn">
+
+                Удалить
+
+            </button>
+
+            <button
+                class="cancel-btn"
+                id="cancelBtn">
+
+                Отмена
+
+            </button>
+
+            <button
+                class="save-btn"
+                id="saveBtn">
+
+                Сохранить
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// Месяцы
+
+const months = [
+
+    "Январь",
+    "Февраль",
+    "Март",
+    "Апрель",
+    "Май",
+    "Июнь",
+    "Июль",
+    "Август",
+    "Сентябрь",
+    "Октябрь",
+    "Ноябрь",
+    "Декабрь"
+
+];
+
+let currentMonth = 0;
+
+let currentYear = 2026;
+
+// День сейчас
+
+let selectedDate = "";
+
+// События
+const events = {
+    "2026-01-01": {
+
+        type: "holiday",
+
+        title: "Новый год"
+
+    },
+
+
+    "2026-01-02": {
+
+        type: "holiday",
+
+        title: "Праздничный день"
+
+    },
+
+
+    "2026-01-20": {
+
+        type: "attestation",
+
+        title: "Начало аттестации"
+
+    },
+
+
+    "2026-01-21": {
+
+        type: "attestation",
+
+        title: "Аттестационная неделя"
+
+    },
+
+
+    "2026-01-22": {
+
+        type: "attestation",
+
+        title: "Аттестация групп"
+
+    },
+
+
+    "2026-01-23": {
+
+        type: "reports",
+
+        title: "Сдать ведомости"
+
+    },
+
+
+    "2026-01-24": {
+
+        type: "exam",
+
+        title: "Приём экзамена"
+
+    },
+
+
+    "2026-01-26": {
+
+        type: "exam",
+
+        title: "Приём зачёта"
+
+    },
+
+    "2026-02-23": {
+
+        type: "holiday",
+
+        title: "День защитника Отечества"
+
+    },
+
+
+    "2026-02-05": {
+
+        type: "department",
+
+        title: "Заседание кафедры"
+
+    },
+
+
+    "2026-02-12": {
+
+        type: "consultation",
+
+        title: "Консультация студентов"
+
+    },
+
+
+    "2026-02-18": {
+
+        type: "methodical",
+
+        title: "Методическое совещание"
+
+    },
+
+    "2026-03-08": {
+
+        type: "holiday",
+
+        title: "Международный женский день"
+
+    },
+
+    "2026-03-10": {
+
+        type: "pedcouncil",
+
+        title: "Педагогический совет"
+
+    },
+
+    "2026-03-17": {
+
+        type: "consultation",
+
+        title: "Консультация студентов"
+
+    },
+
+    "2026-04-07": {
+
+        type: "coursework",
+
+        title: "Проверка курсовых работ"
+
+    },
+
+    "2026-04-14": {
+
+        type: "department",
+
+        title: "Заседание кафедры"
+
+    },
+
+    "2026-04-23": {
+
+        type: "methodical",
+
+        title: "Методический день"
+
+    },
+
+    "2026-05-01": {
+
+        type: "holiday",
+
+        title: "Праздничный день"
+
+    },
+
+    "2026-05-09": {
+
+        type: "holiday",
+
+        title: "День Победы"
+
+    },
+
+
+    "2026-05-15": {
+
+        type: "coursework",
+
+        title: "Приём курсовых работ"
+
+    },
+
+
+    "2026-05-20": {
+
+        type: "reports",
+
+        title: "Сдача отчётности"
+
+    },
+
+    "2026-06-01": {
+
+        type: "attestation",
+
+        title: "Начало итоговой аттестации"
+
+    },
+
+
+    "2026-06-08": {
+
+        type: "diploma",
+
+        title: "Проверка ВКР"
+
+    },
+
+
+    "2026-06-15": {
+
+        type: "diploma",
+
+        title: "Защита ВКР"
+
+    },
+
+
+    "2026-06-16": {
+
+        type: "diploma",
+
+        title: "Защита ВКР"
+
+    },
+
+
+    "2026-06-25": {
+
+        type: "reports",
+
+        title: "Закрытие ведомостей"
+
+    },
+
+    "2026-08-25": {
+
+        type: "methodical",
+
+        title: "Подготовка к учебному году"
+
+    },
+
+
+    "2026-08-27": {
+
+        type: "department",
+
+        title: "Заседание кафедры"
+
+    },
+
+
+    "2026-08-31": {
+
+        type: "methodical",
+
+        title: "Методический совет"
+
+    }
+
+};
+
+
+// Подучения ключа данных
+function getDateKey(
+    year,
+    month,
+    day
+) {
+
+    return year +
+        "-" +
+        String(month + 1).padStart(2, "0") +
+        "-" +
+        String(day).padStart(2, "0");
+
+}
+
+// Получение заметок
+function getNotes() {
+
+    return JSON.parse(
+
+        localStorage.getItem(
+            "teacherCalendarNotes"
+        ) || "{}"
+
+    );
+
+}
+
+// Сохр заметок
+
+function saveNotes(notes) {
+
+    localStorage.setItem(
+
+        "teacherCalendarNotes",
+
+        JSON.stringify(notes)
+
+    );
+
+}
+
+// Создание календаря
+
+
+function createCalendar() {
+
+
+    const calendarBody =
+        document.getElementById(
+            "calendarBody"
+        );
+
+    calendarBody.innerHTML = "";
+
+    const firstDay =
+        new Date(
+            currentYear,
+            currentMonth,
+            1
+        );
+
+    const daysInMonth =
+        new Date(
+            currentYear,
+            currentMonth + 1,
+            0
+        ).getDate();
+
+    let startDay =
+        firstDay.getDay();
+
+    if (startDay === 0) {
+
+        startDay = 6;
+
+    } else {
+
+        startDay--;
+
+    }
+
+    let row =
+        document.createElement("tr");
+
+    for (
+        let i = 0;
+        i < startDay;
+        i++
+    ) {
+
+        row.innerHTML +=
+            "<td></td>";
+
+    }
+
+    const notes = getNotes();
+
+    for (
+        let day = 1;
+        day <= daysInMonth;
+        day++
+    ) {
+
+        const date =
+            new Date(
+                currentYear,
+                currentMonth,
+                day
+            );
+
+        const weekDay =
+            date.getDay();
+
+
+        const cell =
+            document.createElement("td");
+
+
+        const key =
+            getDateKey(
+                currentYear,
+                currentMonth,
+                day
+            );
+
+        if (weekDay === 6) {
+
+            cell.classList.add(
+                "saturday"
+            );
+
+        }
+
+        if (weekDay === 0) {
+
+            cell.classList.add(
+                "sunday"
+            );
+
+        }
+
+        if (notes[key]) {
+
+            cell.classList.add(
+                "important-day"
+            );
+
+        }
+
+        const number =
+            document.createElement(
+                "div"
+            );
+
+
+        number.className =
+            "day-number";
+
+
+        number.textContent =
+            day;
+
+
+        cell.appendChild(number);
+
+        if (
+            notes[key] &&
+            notes[key].important
+        ) {
+
+
+            const star =
+                document.createElement(
+                    "span"
+                );
+
+
+            star.className =
+                "important-mark";
+
+
+            star.textContent =
+                "⭐";
+
+
+            cell.appendChild(star);
+
+        }
+
+        if (events[key]) {
+
+
+            const event =
+                document.createElement(
+                    "span"
+                );
+
+
+            event.className =
+                "event " +
+                events[key].type;
+
+
+            event.textContent =
+                events[key].title;
+
+
+            cell.appendChild(event);
+
+        }
+
+        if (
+            notes[key] &&
+            notes[key].text
+        ) {
+
+
+            const note =
+                document.createElement(
+                    "span"
+                );
+
+
+            note.className =
+                "note-preview";
+
+
+            note.textContent =
+                "📝 " +
+                notes[key].text;
+
+
+            cell.appendChild(note);
+
+        }
+
+        cell.addEventListener(
+
+            "click",
+
+            function() {
+
+                openNoteWindow(key);
+
+            }
+
+        );
+
+        row.appendChild(cell);
+
+        if (weekDay === 0) {
+
+            calendarBody.appendChild(row);
+
+
+            row =
+                document.createElement(
+                    "tr"
+                );
+
+        }
+
+    }
+
+
+    if (row.children.length > 0) {
+
+
+        while (
+            row.children.length < 7
+        ) {
+
+            row.innerHTML +=
+                "<td></td>";
+
+        }
+
+
+        calendarBody.appendChild(row);
+
+    }
+
+}
+
+
+function openNoteWindow(key) {
+
+    selectedDate = key;
+
+    const notes = getNotes();
+
+    const note =
+        notes[key] || null;
+
+    const parts =
+        key.split("-");
+
+    const formattedDate =
+        parts[2] +
+        "." +
+        parts[1] +
+        "." +
+        parts[0];
+
+
+    document.getElementById(
+        "selectedDate"
+    ).textContent =
+        formattedDate;
+
+
+    document.getElementById(
+        "noteInput"
+    ).value =
+        note ? note.text : "";
+
+
+    document.getElementById(
+        "importantCheckbox"
+    ).checked =
+        note ? note.important : false;
+
+
+    document.getElementById(
+        "noteModal"
+    ).style.display =
+        "flex";
+
+}
+
+function closeNoteWindow() {
+
+    document.getElementById(
+        "noteModal"
+    ).style.display =
+        "none";
+
+}
+
+
+document.getElementById(
+    "saveBtn"
+).addEventListener(
+
+    "click",
+
+    function() {
+
+
+        const text =
+            document.getElementById(
+                "noteInput"
+            ).value.trim();
+
+
+        const important =
+            document.getElementById(
+                "importantCheckbox"
+            ).checked;
+
+
+        const notes = getNotes();
+
+        if (!text && !important) {
+
+
+            delete notes[selectedDate];
+
+
+        } else {
+
+
+            notes[selectedDate] = {
+
+                text: text,
+
+                important: important
+
+            };
+
+        }
+
+
+        saveNotes(notes);
+
+        closeNoteWindow();
+
+        createCalendar();
+
+    }
+
+);
+
+
+document.getElementById(
+    "deleteBtn"
+).addEventListener(
+
+    "click",
+
+    function() {
+
+
+        const notes = getNotes();
+
+
+        delete notes[selectedDate];
+
+
+        saveNotes(notes);
+
+
+        closeNoteWindow();
+
+
+        createCalendar();
+
+    }
+
+);
+
+
+
+document.getElementById(
+    "cancelBtn"
+).addEventListener(
+
+    "click",
+
+    function() {
+
+        closeNoteWindow();
+
+    }
+
+);
+
+
+document.getElementById(
+    "prevBtn"
+).addEventListener(
+
+    "click",
+
+    function() {
+
+        currentMonth--;
+
+        if (currentMonth < 0) {
+
+            currentMonth = 11;
+
+            currentYear--;
+
+        }
+
+        updateCalendar();
+
+    }
+
+);
+
+
+document.getElementById(
+    "nextBtn"
+).addEventListener(
+
+    "click",
+
+    function() {
+
+        currentMonth++;
+
+        if (currentMonth > 11) {
+
+            currentMonth = 0;
+
+            currentYear++;
+
+        }
+
+
+        updateCalendar();
+
+    }
+
+);
+
+function updateCalendar() {
+
+    document.getElementById(
+        "monthTitle"
+    ).textContent =
+
+        months[currentMonth] +
+        " " +
+        currentYear;
+
+    createCalendar();
+
+}
+
+updateCalendar();
+
+</script>
+
+
+</body>
+
+</html>

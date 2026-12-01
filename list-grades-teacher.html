@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Оценки студента</title>
+
+<style>
+
+ body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+     header {
+            background-color: #4979bd;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+.back-button {
+    display: inline-block;
+    width: 180px;
+    padding: 13px 20px;
+    background: #4a7fbe;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: #356aa5;
+}
+
+.filters-container {
+    background: #4a7fbe;
+    padding: 18px 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.filter-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: white;
+
+    font-size: 17px;
+
+    white-space: nowrap;
+}
+
+.filter-item strong {
+    color: white;
+}
+
+
+.filter-item select {
+    height: 38px;
+    min-width: 170px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+.view-button {
+
+    background: #0066b3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 13px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.view-button:hover {
+    background: #00528f;
+}
+
+.selected-info {
+
+    margin-top: 22px;
+    padding: 16px 25px;
+    background: #edf3fa;
+    border-left: 5px solid #4a7fbe;
+    border-radius: 5px;
+    font-size: 16px;
+    display: none;
+    line-height: 1.6;
+}
+
+.selected-info strong {
+    font-weight: bold;
+}
+
+.grades-container {
+
+    background: white;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    overflow-x: auto;
+    display: none;
+}
+
+.grades-title {
+
+    color: #356aa5;
+    font-size: 27px;
+    margin: 0 0 18px;
+
+}
+
+#gradesTable {
+
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+    font-size: 16px;
+}
+
+#gradesTable thead th {
+
+    background: #4a7fbe;
+    color: white;
+    padding: 15px 10px;
+    border: 1px solid #d1d1d1;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+#gradesTable tbody td {
+
+    padding: 15px 10px;
+    border: 1px solid #d5d5d5;
+    text-align: center;
+    background: white;
+}
+
+#gradesTable tbody tr:nth-child(even) td {
+
+    background: #f5f5f5;
+}
+
+#gradesTable tbody td:nth-child(2) {
+
+    text-align: left;
+    font-weight: bold;
+    padding-left: 15px;
+}
+
+.grade-5 {
+
+    color: #08752a;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.grade-4 {
+
+    color: #3376a5;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.grade-3 {
+
+    color: #b27a00;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.grade-2 {
+
+    color: #c62828;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.average-grade {
+
+    color: #356aa5;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.final-grade {
+
+    font-weight: bold;
+    font-size: 18px;
+}
+.no-data {
+
+    text-align: center !important;
+    color: #777;
+    font-style: italic;
+    padding: 30px !important;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="journal-container">
+
+    <header >
+        <h1>
+            Успеваемость студента
+        </h1>
+    </header>
+
+    <a href="schedule-teacher.html" class="back-button" style="margin-top: 20px;">
+        &#10094; Назад 
+    </a>
+     <a href="evaluations-teacher.html" class="back-button">
+        Выставить оценки
+    </a>
+
+    <div class="filters-container">
+
+        <div class="filter-item">
+
+            <label for="group">
+                <strong>Группа:</strong>
+            </label>
+
+            <select id="group">
+
+                <option value="ИСиП-209">
+                    ИСиП-209
+                </option>
+
+                <option value="ИСиП-309(п)">
+                    ИСиП-309(п)
+                </option>
+
+                <option value="ИСиП-109">
+                    ИСиП-109
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="filter-item">
+
+            <label for="curator">
+                <strong>Куратор:</strong>
+            </label>
+
+            <select id="curator">
+
+                <option>
+                    Егорушина Ольга Николаевна
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="filter-item">
+
+            <label for="student">
+                <strong>Студент:</strong>
+            </label>
+
+            <select id="student">
+
+                <option value="">
+                    Выберите студента
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="filter-item">
+
+            <label for="semester">
+                <strong>Семестр:</strong>
+            </label>
+
+            <select id="semester">
+
+                <option value="1">
+                    1 семестр
+                </option>
+
+                <option value="2">
+                    2 семестр
+                </option>
+
+            </select>
+
+        </div>
+
+        <button
+            class="view-button"
+            id="viewGradesButton">
+
+            Посмотреть оценки
+
+        </button>
+
+
+    </div>
+
+    <div
+        class="selected-info"
+        id="selectedInfo">
+
+        <strong>Группа:</strong>
+        <span id="infoGroup"></span>
+
+        &nbsp;&nbsp; | &nbsp;&nbsp;
+
+        <strong>Куратор:</strong>
+        <span id="infoCurator"></span>
+
+        &nbsp;&nbsp; | &nbsp;&nbsp;
+
+        <strong>Студент:</strong>
+        <span id="infoStudent"></span>
+
+        &nbsp;&nbsp; | &nbsp;&nbsp;
+
+        <strong>Семестр:</strong>
+        <span id="infoSemester"></span>
+
+    </div>
+
+    <div
+        class="grades-container"
+        id="gradesContainer">
+
+
+        <h2 class="grades-title">
+            Успеваемость студента
+        </h2>
+
+
+        <table id="gradesTable">
+
+
+            <thead>
+
+                <tr>
+
+                    <th style="width: 60px;">
+                        №
+                    </th>
+
+                    <th>
+                        Дисциплина
+                    </th>
+
+                    <th>
+                        1
+                    </th>
+
+                    <th>
+                        2
+                    </th>
+
+                    <th>
+                        3
+                    </th>
+
+                    <th>
+                        4
+                    </th>
+
+                    <th>
+                        5
+                    </th>
+
+                    <th>
+                        6
+                    </th>
+
+                    <th style="min-width: 170px;">
+                        Средний балл
+                    </th>
+
+                    <th style="min-width: 100px;">
+                        Итог
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="gradesBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+// Данные групп
+
+const groups = {
+
+
+    "ИСиП-209": {
+
+        curator: "Егорушина Ольга Николаевна",
+
+        students: [
+
+            "Акулова Наталья Васильевна",
+            "Малютина Екатерина Сергеевна",
+            "Овчинников Андрей Александрович",
+            "Тюмаков Кирилл Олегович",
+            "Никонова Юлия Алексеевна",
+            "Силюк Глория Валентиновна",
+            "Ручьев Михаил Михайлович",
+            "Миронова Елизавета Степановна"
+
+        ]
+
+    },
+
+
+    "ИСиП-309(п)": {
+
+        curator: "Егорушина Ольга Николаевна",
+
+        students: [
+
+            "Квашнина Яна Михайловна",
+            "Иванова Мария Сергеевна",
+            "Петров Алексей Андреевич",
+            "Смирнова Анна Олеговна"
+
+        ]
+
+    },
+
+
+    "ИСиП-109": {
+
+        curator: "Иванова Елена Сергеевна",
+
+        students: [
+
+            "Соколова Дарья Андреевна",
+            "Попов Максим Сергеевич",
+            "Кузнецова Виктория Олеговна"
+
+        ]
+
+    }
+
+};
+
+
+// Оценки
+
+const gradesData = {
+
+
+    "1": [
+
+        {
+            subject: "Программирование",
+            grades: [5, 4, 5, 5, 4, 5],
+            final: 5
+        },
+
+        {
+            subject: "Базы данных",
+            grades: [4, 5, 4, 5, 5, 4],
+            final: 5
+        },
+
+        {
+            subject: "Веб-разработка",
+            grades: [5, 5, 5, 4, 5, 5],
+            final: 5
+        },
+
+        {
+            subject: "Математика",
+            grades: [4, 3, 4, 5, 4, 4],
+            final: 4
+        },
+
+        {
+            subject: "Русский язык",
+            grades: [5, 4, 5, 5, 5, 5],
+            final: 5
+        }
+
+    ],
+
+
+    "2": [
+
+        {
+            subject: "Программирование",
+            grades: [5, 5, 4, 5, 5, 5],
+            final: 5
+        },
+
+        {
+            subject: "Базы данных",
+            grades: [4, 4, 5, 5, 4, 5],
+            final: 5
+        },
+
+        {
+            subject: "Компьютерные сети",
+            grades: [5, 4, 4, 5, 5, 4],
+            final: 5
+        },
+
+        {
+            subject: "Основы проектирования",
+            grades: [4, 5, 4, 4, 5, 4],
+            final: 4
+        },
+
+        {
+            subject: "Иностранный язык",
+            grades: [5, 5, 5, 4, 5, 5],
+            final: 5
+        }
+
+    ]
+
+};
+
+
+// Элементы
+
+const groupSelect =
+    document.getElementById("group");
+
+const curatorSelect =
+    document.getElementById("curator");
+
+const studentSelect =
+    document.getElementById("student");
+
+const semesterSelect =
+    document.getElementById("semester");
+
+const viewButton =
+    document.getElementById("viewGradesButton");
+
+const gradesContainer =
+    document.getElementById("gradesContainer");
+
+const gradesBody =
+    document.getElementById("gradesBody");
+
+const selectedInfo =
+    document.getElementById("selectedInfo");
+
+const infoGroup =
+    document.getElementById("infoGroup");
+
+const infoCurator =
+    document.getElementById("infoCurator");
+
+const infoStudent =
+    document.getElementById("infoStudent");
+
+const infoSemester =
+    document.getElementById("infoSemester");
+
+
+// Загрузка студентов
+
+function updateStudents() {
+
+    const group =
+        groupSelect.value;
+
+
+    const data =
+        groups[group];
+
+    studentSelect.innerHTML = "";
+
+    const firstOption =
+        document.createElement("option");
+
+    firstOption.value = "";
+
+    firstOption.textContent =
+        "Выберите студента";
+
+    studentSelect.appendChild(
+        firstOption
+    );
+
+    data.students.forEach(function(student) {
+
+        const option =
+            document.createElement("option");
+
+        option.value =
+            student;
+
+        option.textContent =
+            student;
+
+        studentSelect.appendChild(
+            option
+        );
+
+    });
+
+    curatorSelect.innerHTML = "";
+
+    const curatorOption =
+        document.createElement("option");
+
+    curatorOption.textContent =
+        data.curator;
+
+    curatorSelect.appendChild(
+        curatorOption
+    );
+// Скрытие табл
+
+    gradesContainer.style.display =
+        "none";
+
+    selectedInfo.style.display =
+        "none";
+
+}
+
+// Расчет ср балла
+
+function calculateAverage(grades) {
+
+    const validGrades =
+        grades.filter(
+            grade => typeof grade === "number"
+        );
+
+    if (validGrades.length === 0) {
+
+        return "-";
+
+    }
+
+    const sum =
+        validGrades.reduce(
+            (total, grade) =>
+                total + grade,
+            0
+        );
+
+    return (
+        sum / validGrades.length
+    ).toFixed(2);
+
+}
+
+// Класс оценки
+
+function getGradeClass(grade) {
+
+    if (grade === 5)
+        return "grade-5";
+
+    if (grade === 4)
+        return "grade-4";
+
+    if (grade === 3)
+        return "grade-3";
+
+    if (grade === 2)
+        return "grade-2";
+
+    return "";
+
+}
+
+// Вывод оценок
+function renderGrades() {
+
+    const semester =
+        semesterSelect.value;
+
+    const data =
+        gradesData[semester];
+
+    gradesBody.innerHTML = "";
+
+    if (!data || data.length === 0) {
+
+        gradesBody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="10"
+                    class="no-data">
+
+                    За выбранный семестр
+                    оценок пока нет
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+    data.forEach(function(item, index) {
+
+
+        const row =
+            document.createElement("tr");
+
+
+// Таблица
+
+        const numberCell =
+            document.createElement("td");
+
+        numberCell.textContent =
+            index + 1;
+
+        row.appendChild(
+            numberCell
+        );
+
+        const subjectCell =
+            document.createElement("td");
+
+        subjectCell.textContent =
+            item.subject;
+
+        row.appendChild(
+            subjectCell
+        );
+
+        item.grades.forEach(function(grade) {
+
+            const cell =
+                document.createElement("td");
+
+
+            if (grade) {
+
+                cell.textContent =
+                    grade;
+
+                cell.className =
+                    getGradeClass(grade);
+
+            } else {
+
+                cell.textContent =
+                    "—";
+
+            }
+
+
+            row.appendChild(
+                cell
+            );
+
+        });
+
+        const averageCell =
+            document.createElement("td");
+
+        averageCell.textContent =
+            calculateAverage(
+                item.grades
+            );
+
+        averageCell.className =
+            "average-grade";
+
+        row.appendChild(
+            averageCell
+        );
+
+        const finalCell =
+            document.createElement("td");
+
+        finalCell.textContent =
+            item.final;
+
+        finalCell.className =
+            getGradeClass(item.final) +
+            " final-grade";
+
+        row.appendChild(
+            finalCell
+        );
+
+
+        gradesBody.appendChild(
+            row
+        );
+
+    });
+
+}
+
+// Показ успеваемости
+
+function showGrades() {
+
+    if (!studentSelect.value) {
+
+        alert(
+            "Сначала выберите студента."
+        );
+
+        return;
+
+    }
+
+    infoGroup.textContent =
+        groupSelect.value;
+
+    infoCurator.textContent =
+        curatorSelect.value;
+
+    infoStudent.textContent =
+        studentSelect.value;
+
+    infoSemester.textContent =
+        semesterSelect.options[
+            semesterSelect.selectedIndex
+        ].text;
+
+
+    selectedInfo.style.display =
+        "block";
+
+    renderGrades();
+
+    gradesContainer.style.display =
+        "block";
+
+
+}
+
+
+// Смена группы/семестра
+
+
+groupSelect.addEventListener(
+    "change",
+    updateStudents
+);
+
+semesterSelect.addEventListener(
+    "change",
+    function() {
+
+        if (
+            gradesContainer.style.display ===
+            "block"
+        ) {
+
+            renderGrades();
+
+            infoSemester.textContent =
+                semesterSelect.options[
+                    semesterSelect.selectedIndex
+                ].text;
+        }
+
+    }
+);
+
+
+viewButton.addEventListener(
+    "click",
+    showGrades
+);
+
+// Прогрузка
+updateStudents();
+
+</script>
+
+</body>
+</html>

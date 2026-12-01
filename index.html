@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Вход в электронный дневник</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #497cbd;
+        min-height: 100vh;
+      }
+
+      .login-page {
+        min-height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        padding-top: 20px;
+      }
+
+      .college-title {
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        text-align: center;
+        margin: 0 20px 65px;
+      }
+
+      .main-logo {
+        width: 230px;
+        height: 230px;
+        object-fit: contain;
+        margin-bottom: 35px;
+      }
+
+      .login-card {
+        width: 55%;
+        max-width: 930px;
+        background: white;
+        padding: 45px 25px 25px;
+        border-radius: 7px;
+        box-shadow: 0 4px 15pxrgba (0, 0, 0, 0.18);
+      }
+
+      .login-card h1 {
+        text-align: center;
+        margin: 0 0 25px;
+        font-size: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .form-group input {
+        width: 100%;
+        height: 46px;
+        border: 1px solid #d5d5d5;
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 17px;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #497cbd;
+        box-shadow: 0 0 4px rgba(73, 124, 189, 0.4);
+      }
+
+      .login-btn,
+      .back-btn {
+        width: 100%;
+        height: 46px;
+        border: none;
+        border-radius: 4px;
+        background: #497cbd;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        margin-top: 5px;
+      }
+
+      .login-btn:hover,
+      .back-btn:hover {
+        background: #3568a8;
+      }
+
+      .back-btn {
+        margin-top: 12px;
+      }
+
+      .error-message {
+        display: none;
+        text-align: center;
+        color: #d62828;
+        margin-top: 15px;
+        font-size: 16px;
+        font-weight: bold;
+      }
+
+      .loading-screen {
+        position: fixed;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        background: #497cbd;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: white;
+        z-index: 9999;
+      }
+
+      @keyframes floating {
+        0% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-20px);
+        }
+
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .loading-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .loading-logo-container {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .loading-logo {
+        width: 145px;
+        height: 145px;
+        object-fit: contain;
+        animation: logoPulse 1.8s infinite ease-in-out;
+      }
+
+      .loading-ring {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        border: 3px solidrgba(255, 255, 255, 0.25);
+        border-top-color: white;
+        animation: rotateRing 1.2s linear infinite;
+      }
+
+      @keyframes rotateRing {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes logoPulse {
+        0% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.08);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .loading-title {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .loading-subtitle {
+        font-size: 18px;
+        opacity: 0.9;
+        margin-bottom: 30px;
+        min-height: 22px;
+      }
+
+      .progress-container {
+        width: 400px;
+        max-width: 80vw;
+      }
+
+      .progress-line {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        width: 0%;
+        height: 100%;
+        background: white;
+        border-radius: 10px;
+        transition: width 0.15s linear;
+      }
+
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      .dots {
+        margin-top: 25px;
+        display: flex;
+        gap: 7px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: dotAnimation 1.2s infinite;
+      }
+
+      .dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes dotAnimation {
+        0% {
+          opacity: 0.3;
+          transform: translateY(0);
+        }
+
+        50% {
+          opacity: 1;
+          transform: translateY(-5px);
+        }
+
+        100% {
+          opacity: 0.3;
+          transform: translateY(0);
+        }
+      }
+
+      .img {
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+@media (max-width: 768px) {
+  .login-page {
+    padding: 20px 15px 30px;
+  }
+
+  .college-title {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 30px;
+  }
+
+  .login-page > img {
+    width: 180px;
+    height: auto;
+    margin-bottom: 25px !important;
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 30px 25px 25px;
+  }
+
+  .login-card h1 {
+    font-size: 26px;
+  }
+
+  .form-group label {
+    font-size: 17px;
+  }
+
+  .loading-content {
+    width: 90%;
+  }
+
+  .progress-container {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 15px 12px 25px;
+  }
+
+  .college-title {
+    font-size: 22px;
+    margin-bottom: 25px;
+  }
+
+  .login-page > img {
+    width: 140px;
+    max-height: 140px;
+    margin-bottom: 20px !important;
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 25px 18px 20px;
+    border-radius: 7px;
+  }
+
+  .login-card h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    font-size: 16px;
+  }
+
+  .form-group input {
+    width: 100%;
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .login-btn,
+  .back-btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .error-message {
+    font-size: 14px;
+  }
+
+  .loading-screen {
+    padding: 15px;
+  }
+
+  .loading-logo-container {
+    width: 130px;
+    height: 130px;
+    margin-bottom: 20px;
+  }
+
+  .loading-logo {
+    width: 105px;
+    height: 105px;
+  }
+
+  .loading-ring {
+    width: 130px;
+    height: 130px;
+  }
+
+  .loading-title {
+    font-size: 23px;
+  }
+
+  .loading-subtitle {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  .progress-container {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .progress-info {
+    font-size: 13px;
+  }
+
+  .dots {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .college-title {
+    font-size: 19px;
+  }
+
+  .login-page > img {
+    width: 115px;
+    max-height: 115px;
+  }
+
+  .login-card {
+    padding: 22px 15px 18px;
+  }
+
+  .login-card h1 {
+    font-size: 20px;
+  }
+
+  .form-group input {
+    font-size: 15px;
+  }
+
+  .login-btn,
+  .back-btn {
+    font-size: 15px;
+  }
+
+  .loading-logo-container {
+    width: 110px;
+    height: 110px;
+  }
+
+  .loading-logo {
+    width: 85px;
+    height: 85px;
+  }
+
+  .loading-ring {
+    width: 110px;
+    height: 110px;
+  }
+
+  .loading-title {
+    font-size: 21px;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .login-page {
+    padding-top: 10px;
+    padding-bottom: 20px;
+  }
+
+  .college-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .login-page > img {
+    width: 90px;
+    max-height: 90px;
+    margin-bottom: 15px !important;
+  }
+
+  .login-card {
+    padding: 20px;
+  }
+
+  .login-card h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .loading-screen {
+    justify-content: flex-start;
+    padding-top: 15px;
+    overflow-y: auto;
+  }
+
+  .loading-logo-container {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 12px;
+  }
+
+  .loading-logo {
+    width: 75px;
+    height: 75px;
+  }
+
+  .loading-ring {
+    width: 100px;
+    height: 100px;
+  }
+
+  .loading-title {
+    font-size: 22px;
+  }
+
+  .loading-subtitle {
+    margin-bottom: 15px;
+  }
+
+  .dots {
+    margin-top: 15px;
+  }
+}
+    </style>
+  </head>
+
+  <body>
+    <div class="login-page" id="loginPage">
+      <div class="college-title">ПОСТУПАЙ ПРАВИЛЬНО! ПОСТУПАЙ В ЕКИТ!</div>
+
+      <img
+        style="margin-bottom: 20px"
+        src="img\Component 1.png"
+        alt="иконка екит"
+      />
+
+      <div class="login-card">
+        <h1>Вход в электронный дневник</h1>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="login"> Логин </label>
+            <input type="text" id="login" autocomplete="username" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password"> Пароль </label>
+            <input
+              type="password"
+              id="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="login-btn">Войти</button>
+
+          <a
+          href="https://ekit66.ru/"
+          style="text-decoration: none;"
+          >
+
+                 <button type="button" class="back-btn" >
+            Вернуться на сайт колледжа
+          </button>
+          </a>
+
+     
+
+          <div class="error-message" id="errorMessage">
+            Неверный логин или пароль
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-content">
+        <div class="loading-logo-container">
+          <div class="loading-ring"></div>
+          <img
+            src="img\Component 1.png"
+            class="loading-logo"
+            alt="Логотип"
+          />
+        </div>
+
+        <div class="loading-title">Электронный дневник</div>
+
+        <div class="loading-subtitle" id="loadingText">Проверяем данные...</div>
+
+        <div class="progress-container">
+          <div class="progress-line">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <div class="progress-info">
+            <span> Загрузка </span>
+
+            <span id="progressPercent"> 0% </span>
+          </div>
+        </div>
+
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+
+// ЛОГИН СТУДЕНТА: student           ЛОГИН ПРЕПОДАВАТЕЛЯ: teacher 
+// ПАРОЛЬ ДЛЯ ОБОИХ: 12345
+    
+      const correctPassword = "12345";
+      const users = {
+        student: {
+          role: "student",
+          page: "schedule-student.html",
+        },
+
+        teacher: {
+          role: "teacher",
+          page: "schedule-teacher.html",
+        },
+      };
+    
+
+      document.getElementById("loginForm") .addEventListener("submit", function (event) {event.preventDefault();
+
+          const login = document.getElementById("login").value.trim().toLowerCase();
+          const password = document.getElementById("password").value;
+          const error = document.getElementById("errorMessage");
+          if (users[login] && password === correctPassword) {
+    
+            error.style.display = "none";
+            sessionStorage.setItem("user", login);
+            sessionStorage.setItem("role", users[login].role);
+            sessionStorage.setItem("userPage", users[login].page);
+            startLoading(users[login].page);
+          } else {
+            error.style.display = "block";
+          }
+        });
+
+      function startLoading(page) {
+        const loginPage = document.getElementById("loginPage");
+        const loadingScreen = document.getElementById("loadingScreen");
+
+        loginPage.style.transition = "opacity 0.4s";
+        loginPage.style.opacity = "0";
+
+        setTimeout(function () {
+          loginPage.style.display = "none";
+
+          loadingScreen.style.display = "flex";
+        }, 400);
+
+        startProgress(page);
+      }
+
+
+
+
+      
+      // Анимация прогрузки
+
+      function startProgress(page) {
+        const bar = document.getElementById("progressBar");
+        const percent = document.getElementById("progressPercent");
+        const text = document.getElementById("loadingText");
+        let progress = 0;
+        const stages = [
+          {
+            value: 10,
+            text: "Проверяем данные...",
+          },
+
+          {
+            value: 25,
+            text: "Загружаем профиль...",
+          },
+
+          {
+            value: 45,
+            text: "Получаем расписание...",
+          },
+
+          {
+            value: 65,
+            text: "Загружаем оценки...",
+          },
+
+          {
+            value: 82,
+            text: "Загружаем посещаемость...",
+          },
+
+          {
+            value: 95,
+            text: "Подготавливаем дневник...",
+          },
+
+          {
+            value: 100,
+            text: "Добро пожаловать!",
+          },
+        ];
+
+        let currentStage = 0;
+
+        const timer = setInterval(function () {
+          progress++;
+          bar.style.width = progress + "%";
+          percent.textContent = progress + "%";
+
+          if (
+            currentStage < stages.length &&
+            progress >= stages[currentStage].value
+          ) {
+            text.textContent = stages[currentStage].text;
+
+            currentStage++;
+          }
+
+          if (progress >= 100) {
+            clearInterval(timer);
+            setTimeout(function () {
+
+              window.location.href = page;
+
+            }, 700);
+          }
+        }, 30);
+      }
+    </script>
+  </body>
+</html>

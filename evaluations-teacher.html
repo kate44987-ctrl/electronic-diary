@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Окно выставления оценок</title>
+    <style>
+         body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4979bd;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+         p {
+            text-align: center;
+        }
+         .btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 42%;
+            padding: 10px;
+            background-color: #4979bd;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: auto;
+        }
+        .student-conteinerDiv {
+            justify-content: center;
+            align-items: center;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+        }
+         table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4979bd;
+            color: white;
+        }
+
+         .journal-header {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr); 
+        justify-content: center;
+        align-items: center;
+        padding: 12px 16px;
+        background: #4979BD;
+        color: white;
+        border-bottom: 1px solid var(--border-color);
+         border-radius: 8px;
+      }
+      select,input {
+            height: 40px;
+            min-width: 190px;
+            padding: 0 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Электронный дневник колледжа</h1> 
+    </header>
+
+<div id="gradesForm">
+   <a href="list-grades-teacher.html">
+    <button 
+    style=" display: inline-block; background-color: #4979bd;color: white; border: none;border-radius: 5px;padding: 13px 30px;font-size: 16px;cursor: pointer;text-decoration: none;margin-bottom: 12px;margin-top: 20px;">
+    &#10094 Назад
+    </button></a>
+   <div class="journal-header"> 
+    <label for="group">
+        <strong>
+            Выберите группу:
+        </strong>
+    </label>
+    <select id="group" name="group" style="width: 100px;">
+        <option value="ИСиП-309">ИСиП-309</option>
+        <option value="ИСиП-310">ИСиП-310</option>
+        <option value="ИСиП-308">ИСиП-308</option>
+    </select>
+
+   <label for="subject">
+    <strong>
+        Предмет:
+    </strong>
+</label>
+
+<select 
+    id="subject"
+    name="subject"
+    style="margin-right: 30px;">
+
+    <option value="История">
+        История
+    </option>
+
+    <option value="МДК 11.01">
+        МДК 11.01
+    </option>
+
+    <option value="Компьютерные сети">
+        Компьютерные сети
+    </option>
+
+</select>
+
+    <label for="date">
+        <strong>
+            Выберите дату:
+        </strong>
+        
+    </label>
+    <input type="date" id="date" name="date" required style="width: 100px;">
+   </div>
+    
+
+ <div class="student-conteinerDiv" style="margin-top: 20px;">
+    <h3>Студенты:</h3>
+    <div id="studentsContainer">
+        <div class="student-row">
+            <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>ФИО студента</th>
+                    <th>Оценка</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Квашнина Яна Михайловна</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Малютина Екатерина Сергеевна</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>Овчиников Андрей Александрович</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Тюмаков Кирилл Олегович</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>Никонова Юлия Алексеевна</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+                  <tr>
+                    <td>6</td>
+                    <td>Силюк Глория Валентиновна</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+                  <tr>
+                    <td>7</td>
+                    <td>Ручьев Михаил Михайлович</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+                  <tr>
+                    <td>8</td>
+                    <td>Миронова Елизавета Степанова</td>
+                    <td><input type="number" min="1" max="5" placeholder="Оценка" class="grade-input" ></td>
+                </tr>
+            </tbody>
+             </table>
+        </div>
+    </div>
+     <button class="btn" type="submit" onclick="alert('Оценки выставленны/обновлены')" style="margin-top: 10px;">Выставить оценки</button>
+   </div>
+</div>
+
+
+<script>
+
+// Данные студентов
+
+const students = {
+
+    "ИСиП-309": [
+        "Квашнина Яна Михайловна",
+        "Малютина Екатерина Сергеевна",
+        "Овчиников Андрей Александрович",
+        "Тюмаков Кирилл Олегович",
+        "Никонова Юлия Алексеевна",
+        "Силюк Глория Валентиновна",
+        "Ручьев Михаил Михайлович",
+        "Миронова Елизавета Степановна"
+    ],
+
+    "ИСиП-310": [
+        "Абрамова Анна Сергеевна",
+        "Беляев Максим Андреевич",
+        "Волкова Дарья Игоревна",
+        "Григорьев Артём Олегович",
+        "Данилова Мария Викторовна",
+        "Ершов Кирилл Александрович",
+        "Жукова Полина Дмитриевна"
+    ],
+
+    "ИСиП-308": [
+        "Александров Иван Сергеевич",
+        "Борисова Екатерина Андреевна",
+        "Васильев Дмитрий Олегович",
+        "Гаврилова Софья Максимовна",
+        "Дмитриев Никита Романович",
+        "Егорова Виктория Андреевна"
+    ]
+
+};
+
+// Элементы
+
+const groupSelect =
+    document.getElementById("group");
+
+const subjectSelect =
+    document.getElementById("subject");
+
+const dateInput =
+    document.getElementById("date");
+
+const studentsContainer =
+    document.getElementById("studentsContainer");
+
+// Хранение оценок
+
+function getGradeKey() {
+
+    return (
+        groupSelect.value +
+        "_" +
+        subjectSelect.value +
+        "_" +
+        dateInput.value
+    );
+
+}
+
+// Получить оценки
+
+function getSavedGrades() {
+
+    const allGrades =
+        JSON.parse(
+            localStorage.getItem(
+                "teacherGrades"
+            ) || "{}"
+        );
+
+    return allGrades[getGradeKey()] || {};
+
+}
+
+
+// Сохранить оценки
+
+function saveGrades(grades) {
+
+    const allGrades =
+        JSON.parse(
+            localStorage.getItem(
+                "teacherGrades"
+            ) || "{}"
+        );
+
+    allGrades[getGradeKey()] =
+        grades;
+
+
+    localStorage.setItem(
+        "teacherGrades",
+        JSON.stringify(allGrades)
+    );
+
+}
+
+
+// Создание таблицы
+
+function renderStudents() {
+
+    const group =
+        groupSelect.value;
+
+
+    const subject =
+        subjectSelect.value;
+
+
+    const date =
+        dateInput.value;
+
+// Подсказка
+
+    if (!date) {
+
+        studentsContainer.innerHTML = `
+        
+            <div style="
+                text-align:center;
+                padding:30px;
+                color:#777;
+            ">
+
+                📅 Выберите дату,
+                чтобы открыть журнал
+
+            </div>
+        
+        `;
+
+        return;
+
+    }
+
+// Получеие студентов и оценок
+
+    const groupStudents =
+        students[group] || [];
+
+    const savedGrades =
+        getSavedGrades();
+
+
+// Очищение таблицы
+
+    studentsContainer.innerHTML = "";
+
+// Подсказка
+
+    if (groupStudents.length === 0) {
+
+        studentsContainer.innerHTML = `
+
+            <div style="
+                text-align:center;
+                padding:30px;
+                color:#777;
+            ">
+
+                В выбранной группе
+                нет студентов
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    const table =
+        document.createElement("table");
+
+    table.innerHTML = `
+
+        <thead>
+
+            <tr>
+
+                <th>№</th>
+
+                <th>ФИО студента</th>
+
+                <th>Оценка</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody></tbody>
+
+    `;
+
+    const tbody =
+        table.querySelector("tbody");
+
+// Строки
+
+    groupStudents.forEach(
+        function(student, index) {
+
+            const tr =
+                document.createElement("tr");
+
+
+            const savedGrade =
+                savedGrades[index] || "";
+
+            tr.innerHTML = `
+
+                <td>
+                    ${index + 1}
+                </td>
+
+                <td style="text-align:left;">
+                    ${student}
+                </td>
+
+                <td>
+
+                    <input
+                        type="number"
+                        min="1"
+                        max="5"
+                        step="1"
+                        placeholder="—"
+                        class="grade-input"
+                        data-student="${index}"
+                        value="${savedGrade}"
+                    >
+
+                </td>
+
+            `;
+
+            tbody.appendChild(tr);
+
+        }
+    );
+
+    studentsContainer.appendChild(table);
+
+// Инф сверху
+
+    const info =
+        document.createElement("div");
+
+    info.style.marginBottom =
+        "10px";
+
+    info.style.padding =
+        "10px";
+
+    info.style.background =
+        "#f5f8fc";
+
+    info.style.borderRadius =
+        "5px";
+
+    info.style.borderLeft =
+        "4px solid #4979bd";
+
+    info.innerHTML = `
+
+        <b>Группа:</b> ${group}
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+
+        <b>Предмет:</b> ${subject}
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+
+        <b>Дата:</b> ${formatDate(date)}
+
+    `;
+
+    studentsContainer.insertBefore(
+        info,
+        table
+    );
+
+}
+
+
+// Форматирование дат
+
+function formatDate(date) {
+
+    if (!date) {
+        return "—";
+    }
+
+    const parts =
+        date.split("-");
+
+    return (
+        parts[2] +
+        "." +
+        parts[1] +
+        "." +
+        parts[0]
+    );
+
+}
+
+// Изм групп/предмета/даты
+
+groupSelect.addEventListener(
+    "change",
+    function() {
+
+        renderStudents();
+
+    }
+);
+
+subjectSelect.addEventListener(
+    "change",
+    function() {
+
+        renderStudents();
+
+    }
+);
+
+dateInput.addEventListener(
+    "change",
+    function() {
+
+        renderStudents();
+
+    }
+);
+
+
+// Выставить оценки
+document
+    .querySelector(".btn")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+// Проверка даты
+
+            if (!dateInput.value) {
+
+                alert(
+                    "Сначала выберите дату."
+                );
+
+                return;
+
+            }
+
+            const inputs =
+                document.querySelectorAll(
+                    ".grade-input"
+                );
+
+            const grades = {};
+
+            let hasError = false;
+
+// Сбор оценок
+
+            inputs.forEach(
+                function(input) {
+
+                    const value =
+                        input.value;
+// Проверка
+
+                    if (
+                        value !== "" &&
+                        (
+                            Number(value) < 1 ||
+                            Number(value) > 5
+                        )
+                    ) {
+
+                        hasError = true;
+
+                    }
+
+                    grades[
+                        input.dataset.student
+                    ] = value;
+
+                }
+            );
+
+// В случае ошибки: 
+            if (hasError) {
+
+                alert(
+                    "Оценка должна быть от 1 до 5."
+                );
+
+                return;
+
+            }
+
+// Сохраение
+
+            saveGrades(grades);
+
+            alert(
+
+                "Оценки сохранены!\n\n" +
+
+                "Группа: " +
+                groupSelect.value +
+
+                "\nПредмет: " +
+                subjectSelect.value +
+
+                "\nДата: " +
+                formatDate(dateInput.value)
+
+            )
+
+            renderStudents();
+
+        }
+    );
+
+// Прогрузка
+
+renderStudents();
+</script>
+
+</body>
+</html>

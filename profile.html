@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Профиль студента</title>
+
+    <style>
+  body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #4979bd;
+        color: white;
+        padding: 10px 20px;
+        text-align: center;
+        border-radius: 8px;
+        }
+
+
+        .profile-card {
+            width: 90%;
+            margin: 25px auto;
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 12pxrgba(0, 0, 0, 0.12);
+        }
+
+        .profile-content-left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+           
+        }
+        .profile-content-right {
+            display: grid;
+             grid-template-rows: repeat(2, 1fr);
+            
+            
+        }
+        .profile1-card{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            margin-top: 20px;
+        }
+
+        .photo-block {
+
+            width: 45%;
+            text-align: center;
+        }
+
+        .profile-photo {
+
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #497cbd;
+            display: block;
+            margin: auto;
+        }
+
+        .photo-buttons {
+
+            margin-top: 12px;
+        }
+
+        .choose-photo {
+
+            display: inline-block;
+            background-color: #497cbd;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .choose-photo:hover {
+            background-color: #3568a8;
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        .delete-photo {
+
+            margin-top: 8px;
+            border: none;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .student-name {
+
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .info-row strong {
+            font-weight: bold;
+        }
+
+        .edit-input {
+
+            display: none;
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .buttons {
+
+            width: 40%;
+            min-width: 550px;
+            margin: 25px auto;
+        }
+        .btn {
+
+            display: block;
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #497cbd;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        a {
+  text-decoration: none;
+}
+
+        .btn:hover {
+            background-color: #3568a8;
+        }
+
+        .logout {
+            background-color: #0560b9;
+        }
+
+        .logout:hover {
+            background-color: #004b94;
+        }
+
+        .save-btn {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .save-btn:hover {
+            background-color: #7da285;
+        }
+        .cancel-btn {
+            display: none;
+            background-color: #777;
+        }
+
+
+        .cancel-btn:hover {
+            background-color: #555;
+        }
+
+        .message {
+
+            display: none;
+            width: 50%;
+            margin: 15px auto;
+            padding: 12px;
+            text-align: center;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+          .information-box {
+            background: white;
+            border: 1px solid #d9e2ec;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+         .information-box-header {
+            background: #4b7fbd;
+            color: white;
+            padding: 14px 17px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+         .information-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .information-list li {
+            padding: 14px 17px;
+            border-bottom: 1px solid #e1e1e1;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .information-list li:last-child {
+            border-bottom: none;
+        }
+        .date-badge {
+            background: #e8f0f9;
+            color: #356da9;
+            padding: 6px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        /* АДАПТИВНОСТЬ СТРАНИЦЫ ПРОФИЛЯ */
+
+@media (max-width: 1000px) {
+    body {
+        padding: 15px;
+    }
+
+    .profile1-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-card {
+        width: auto;
+        margin: 15px 0;
+        padding: 20px;
+    }
+
+    .profile-content-left {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .photo-block {
+        width: 100%;
+    }
+
+    .student-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .buttons {
+        width: 70%;
+        min-width: 0;
+    }
+
+    .profile-content-right {
+        display: block;
+    }
+
+    .information-box {
+        width: 100%;
+    }
+}
+
+
+/* ПЛАНШЕТЫ И ТЕЛЕФОНЫ */
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    header {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 24px;
+        margin: 8px 0;
+    }
+
+    .profile1-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .profile-card {
+        width: auto;
+        margin: 0;
+        padding: 15px;
+    }
+
+    .profile-content-left {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .photo-block {
+        width: 100%;
+    }
+
+    .profile-photo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .student-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .student-name {
+        font-size: 21px;
+        line-height: 1.3;
+        margin-bottom: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .info-row {
+        margin: 8px 0;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .edit-input {
+        box-sizing: border-box;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .photo-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .choose-photo,
+    .delete-photo {
+        width: 100%;
+        max-width: 250px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .buttons {
+        width: 100%;
+        min-width: 0;
+        margin: 15px auto 0;
+    }
+
+    .btn {
+        box-sizing: border-box;
+        font-size: 14px;
+        padding: 11px 8px;
+    }
+
+    .information-box {
+        width: 100%;
+    }
+
+    .information-box-header {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .information-list li {
+        padding: 11px 12px;
+        font-size: 13px;
+        align-items: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+        line-height: 1.4;
+    }
+
+    .date-badge {
+        padding: 5px 7px;
+        font-size: 12px;
+    }
+
+    .information-list li a {
+        width: 100%;
+    }
+
+    .information-list li .btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .message {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 13px;
+    }
+}
+
+
+/* МАЛЕНЬКИЕ ТЕЛЕФОНЫ */
+
+@media (max-width: 480px) {
+    body {
+        padding: 7px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .profile-card {
+        padding: 12px;
+    }
+
+    .profile-photo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .student-name {
+        font-size: 18px;
+    }
+
+    .info-row {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .info-row strong {
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    .edit-input {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .choose-photo,
+    .delete-photo {
+        max-width: 100%;
+        font-size: 13px;
+    }
+
+    .btn {
+        font-size: 13px;
+        padding: 10px 6px;
+    }
+
+    .information-box-header {
+        font-size: 15px;
+    }
+
+    .information-list li {
+        font-size: 12px;
+    }
+
+    .date-badge {
+        font-size: 11px;
+    }
+}
+
+
+/* ОЧЕНЬ УЗКИЕ ЭКРАНЫ */
+
+@media (max-width: 350px) {
+    body {
+        padding: 5px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .profile-card {
+        padding: 10px;
+    }
+
+    .profile-photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .student-name {
+        font-size: 16px;
+    }
+
+    .info-row {
+        font-size: 13px;
+    }
+
+    .btn {
+        font-size: 12px;
+        padding: 9px 5px;
+    }
+
+    .information-list li {
+        font-size: 11px;
+        padding: 9px;
+    }
+}
+
+
+/* ТЕЛЕФОН В АЛЬБОМНОЙ ОРИЕНТАЦИИ */
+
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: 8px;
+    }
+
+    header {
+        padding: 7px;
+    }
+
+    header h1 {
+        font-size: 20px;
+        margin: 5px 0;
+    }
+
+    .profile1-card {
+        grid-template-columns: 1fr 1fr;
+        display: grid;
+        gap: 10px;
+    }
+
+    .profile-card {
+        margin: 0;
+        padding: 12px;
+    }
+
+    .profile-content-left {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .photo-block {
+        width: 40%;
+    }
+
+    .student-info {
+        width: 60%;
+        text-align: left;
+    }
+
+    .profile-photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .student-name {
+        font-size: 17px;
+    }
+
+    .info-row {
+        font-size: 13px;
+        margin: 5px 0;
+    }
+
+    .buttons {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .information-list li {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="header">
+   <h1>Профиль студента</h1> 
+</header>
+
+<div class="profile1-card">
+    <div class="profile-card">
+    <div class="profile-content-left">
+        <div class="photo-block">
+            <img id="profilePhoto" class="profile-photo" src="" alt="Фото профиля">
+
+            <div class="photo-buttons">
+                <label for="photoInput" class="choose-photo">Изменить фотографию </label>
+                <input type="file" id="photoInput" accept="image/*"> <br>
+                <button class="delete-photo" onclick="deletePhoto()">Удалить фотографию </button>
+            </div>
+
+        </div>
+        <div class="student-info">
+            <div class="student-name"id="studentName">Квашнина Яна Михайловна </div>
+            <div class="info-row">
+                <strong>Группа:</strong>
+                <span id="groupText">
+                    ИСиП-309(п)
+                </span>
+                <input class="edit-input" id="groupInput" value="ИСиП-309(п)">
+
+            </div>
+
+            <div class="info-row">
+                <strong>Год рождения:</strong>
+                <span id="birthText"> 27.03.2008  </span>
+                <input  class="edit-input"  id="birthInput"  value="27.03.2008">
+            </div>
+
+            <div class="info-row">
+                <strong>Номер телефона:</strong>
+                <span id="phoneText"> +7-xxx-xxx-xx-xx </span>
+                <input class="edit-input" id="phoneInput" value="+7-xxx-xxx-xx-xx">
+             </div>
+
+            <div class="info-row">
+                <strong>Email:</strong>
+                <span id="emailText"> ekit27@gmail.com</span>
+                <input class="edit-input" id="emailInput" value="ekit27@gmail.com">
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="buttons">
+    <button class="btn" id="editBtn" onclick="editProfile()">
+        Редактировать
+    </button>
+    <button class="btn save-btn" id="saveBtn" onclick="saveProfile()"> 
+        Сохранить изменения
+    </button>
+    <button  class="btn cancel-btn" id="cancelBtn" onclick="cancelEdit()"> 
+        Отмена 
+    </button>
+    <a href="schedule-student.html" style="text-decoration: none;"> <button class="btn">
+        &#10094 Назад 
+    </button> </a>
+    <a href="index.html" style="text-decoration: none;"><button class="btn logout">
+         Выйти из аккаунта
+        </button></a>
+</div>
+    
+    </div>
+    <div class="profile-content-right">
+         <div class="information-box">
+
+                <div class="information-box-header">
+                    Последние изменения
+                </div>
+                <ul class="information-list">
+                    <li>
+                        <span class="date-badge">
+                            Сегодня
+                        </span>
+                        Выставлена оценка по МДК 11.02
+                    </li>
+                    <li>
+                        <span class="date-badge">
+                            Вчера
+                        </span>
+                        Добавлена оценка по математике
+                    </li>
+                    <li>
+                        <span class="date-badge">
+                            05.09
+                        </span>
+                        Обновлены данные по истории
+                    </li>
+                    <li>
+                        <span class="date-badge">
+                            10.09
+                        </span>
+                        Добавлены результаты практической работы
+                    </li>
+                     <li>
+                        <span class="date-badge">
+                            11.09
+                        </span>
+                        Добавлены результаты посещаемости за месяц
+                    </li>
+                </ul>
+            </div>
+
+
+             <div class="information-box" style="margin-top: 20px;">
+
+                <div class="information-box-header">
+                     Ближайшие события
+                </div>
+
+                <ul class="information-list">
+                    <li>
+                        <span class="date-badge">
+                            10.09
+                        </span>
+                        Контрольная работа по математике
+
+                    </li>
+                    <li>
+                        <span class="date-badge">
+                            15.09
+                        </span>
+                        Практическая работа по ПрОПД
+                    </li>
+                    <li>
+                        <span class="date-badge">
+                            20.09
+                        </span>
+                        Сдача нормативов по физкультуре
+                    </li>
+                    <li>
+                        <span class="date-badge">
+                            25.09
+                        </span>
+                        Психологическое тестирование
+                    </li>
+                      <li>
+                      <a
+                      href="calendar-student.html"
+                      >
+                         <button class="btn">Посмотреть календарь</button>
+                      </a>
+                       
+                       
+                    </li>
+                </ul>
+            </div>
+        </div>
+       
+</div>
+</div>
+
+<div
+    class="message"
+    id="message">
+
+     Данные успешно сохранены
+
+</div>
+
+
+<script>
+
+// Первичные данные
+
+const defaultProfile = {
+
+    name: "Квашнина Яна Михайловна",
+
+    group: "ИСиП-309(п)",
+
+    birth: "27.03.2008",
+
+    phone: "+7-xxx-xxx-xx-xx",
+
+    email: "ekit27@gmail.com",
+
+    photo: ""
+
+};
+
+
+// Получение данных
+
+function getProfile() {
+
+    const saved =
+        localStorage.getItem("studentProfile");
+
+
+    if (saved) {
+
+        return JSON.parse(saved);
+
+    }
+
+    return defaultProfile;
+}
+
+// Аватар
+
+function createAvatar(name) {
+
+    let initials = "Я";
+
+    if (name) {
+
+        const words =
+            name.trim().split(" ");
+
+        if (words.length >= 2) {
+
+            initials =
+                words[0][0] +
+                words[1][0];
+
+        }
+
+    }
+
+    const svg = `
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="180"
+            height="180">
+
+            <circle
+                cx="90"
+                cy="90"
+                r="88"
+                fill="#497cbd"/>
+
+            <text
+                x="90"
+                y="108"
+                text-anchor="middle"
+                font-family="Arial"
+                font-size="55"
+                fill="white">
+
+                ${initials}
+
+            </text>
+
+        </svg>
+
+    `;
+
+    return "data:image/svg+xml;charset=UTF-8," +
+           encodeURIComponent(svg);
+}
+
+
+
+// Отображение профиля
+
+function showProfile() {
+
+    const profile =
+        getProfile();
+
+
+    document.getElementById(
+        "studentName"
+    ).textContent = profile.name;
+
+
+    document.getElementById(
+        "groupText"
+    ).textContent = profile.group;
+
+
+    document.getElementById(
+        "birthText"
+    ).textContent = profile.birth;
+
+
+    document.getElementById(
+        "phoneText"
+    ).textContent = profile.phone;
+
+
+    document.getElementById(
+        "emailText"
+    ).textContent = profile.email;
+
+
+    document.getElementById(
+        "groupInput"
+    ).value = profile.group;
+
+
+    document.getElementById(
+        "birthInput"
+    ).value = profile.birth;
+
+
+    document.getElementById(
+        "phoneInput"
+    ).value = profile.phone;
+
+
+    document.getElementById(
+        "emailInput"
+    ).value = profile.email;
+
+
+    const photo =
+        document.getElementById(
+            "profilePhoto"
+        );
+
+
+    if (profile.photo) {
+
+        photo.src = profile.photo;
+
+    } else {
+
+        photo.src =
+            createAvatar(profile.name);
+
+    }
+
+}
+
+
+
+// Редактирование
+
+function editProfile() {
+
+    document
+        .querySelectorAll(".edit-input")
+        .forEach(function(input) {
+
+            input.style.display =
+                "block";
+
+        });
+
+    document
+        .querySelectorAll(".info-row span")
+        .forEach(function(span) {
+
+            span.style.display =
+                "none";
+
+        });
+
+    document.getElementById(
+        "editBtn"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "saveBtn"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "cancelBtn"
+    ).style.display = "block";
+
+}
+
+
+// Отмена ред
+
+function cancelEdit() {
+
+    showProfile();
+
+    document
+        .querySelectorAll(".edit-input")
+        .forEach(function(input) {
+
+            input.style.display =
+                "none";
+
+        });
+
+    document
+        .querySelectorAll(".info-row span")
+        .forEach(function(span) {
+
+            span.style.display =
+                "inline";
+
+        });
+
+    document.getElementById(
+        "editBtn"
+    ).style.display = "block";
+
+    document.getElementById(
+        "saveBtn"
+    ).style.display = "none";
+
+    document.getElementById(
+        "cancelBtn"
+    ).style.display = "none";
+
+}
+
+// Сохр
+
+function saveProfile() {
+
+    const oldProfile =
+        getProfile();
+
+    const newProfile = {
+
+        name:
+            oldProfile.name,
+
+        group:
+            document.getElementById(
+                "groupInput"
+            ).value,
+
+        birth:
+            document.getElementById(
+                "birthInput"
+            ).value,
+
+        phone:
+            document.getElementById(
+                "phoneInput"
+            ).value,
+
+        email:
+            document.getElementById(
+                "emailInput"
+            ).value,
+
+        photo:
+            oldProfile.photo
+
+    };
+
+// Сохр данных
+    localStorage.setItem(
+        "studentProfile",
+        JSON.stringify(newProfile)
+    );
+
+// Обн
+
+    showProfile();
+// Выход из режима ред
+    cancelEdit();
+
+// Увед
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+    message.style.display =
+        "block";
+
+    setTimeout(function() {
+
+        message.style.display =
+            "none";
+
+    }, 2500);
+
+}
+
+// Выбор фото
+
+document.getElementById(
+    "photoInput"
+).addEventListener(
+    "change",
+    function(event) {
+
+        const file =
+            event.target.files[0];
+
+        if (!file) {
+            return;
+        }
+
+// Проверка
+
+        if (!file.type.startsWith("image/")) {
+
+            alert(
+                "Можно выбрать только изображение."
+            );
+
+            return;
+
+        }
+
+        const reader =
+            new FileReader();
+
+        reader.onload =
+            function(e) {
+
+                const image =
+                    e.target.result;
+
+                document.getElementById(
+                    "profilePhoto"
+                ).src = image;
+
+// Сохр фото
+
+                const profile =
+                    getProfile();
+
+                profile.photo =
+                    image;
+
+                localStorage.setItem(
+                    "studentProfile",
+                    JSON.stringify(profile)
+                );
+
+            };
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+// Удаление фото
+
+function deletePhoto() {
+
+    if (
+        !confirm(
+            "Удалить фотографию профиля?"
+        )
+    ) {
+        return;
+
+    }
+
+    const profile =
+        getProfile();
+
+    profile.photo = "";
+
+    localStorage.setItem(
+        "studentProfile",
+        JSON.stringify(profile)
+    );
+
+    document.getElementById(
+        "profilePhoto"
+    ).src =
+        createAvatar(profile.name);
+
+}
+
+// Прогрузка
+
+showProfile();
+
+</script>
+
+
+</body>
+
+</html>
